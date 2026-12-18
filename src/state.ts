@@ -18,7 +18,8 @@ export type State = Readonly<{
   version:1, config:Config, history:readonly Attempt[], read:readonly string[],
   theme:'light'|'dark'|'auto', draft:Draft|null, current:string
 }>
-export const initial:State = freeze({version:1,config:{course, policy:initialPolicy, setup:initialSetup},
+const courseSetup:Setup = freeze({...initialSetup,routes:{remedial:'konsep-web',practice:'praktik-apache',advanced:'multi-domain'}})
+export const initial:State = freeze({version:1,config:{course, policy:initialPolicy, setup:courseSetup},
   history:[],read:[],theme:'light',draft:null,current:course.lessons[0].id})
 
 export function checkConfig({course:c,policy,setup}:Config) {
@@ -49,16 +50,17 @@ export function checkConfig({course:c,policy,setup}:Config) {
 export function recommend(lessons:readonly Lesson[], id:string, d:Decision, setup:Setup):Suggestion|null {
   if (!d.label) return null
   const route = d.label.target
-  const action = route==='practice' ? 'quiz' : 'read'
+  // Semua jalur membuka petunjuk tugas terlebih dahulu; siswa dapat mulai kuis dari materi.
+  const action = 'read' as const
   const i = lessons.findIndex(l=>l.id===id)
   const fixed = setup.routes[route]
   const target = fixed ? lessons.find(l=>l.id===fixed) :
     route === 'advanced' ? lessons[i+1] ?? lessons[i] : lessons[i]
-  if (!target || (action==='quiz' && !target.questions.length)) return null
+  if (!target) return null
   const last = route==='advanced' && !fixed && target.id===id
-  const reason = route==='remedial' ? 'Tinjau kembali contoh dan ringkasan untuk memperkuat konsep.' :
-    route==='practice' ? 'Coba latihan ini lagi setelah meninjau jawabanmu.' :
-    last ? 'Ini modul terakhir. Ulangi contoh dengan data berbeda sebagai tantangan.' :
+  const reason = route==='remedial' ? 'Model memilih paket penguatan konsep berdasarkan hasil evaluasi. Baca materi lalu kerjakan evaluasinya.' :
+    route==='practice' ? 'Model memilih tugas praktik ini berdasarkan hasil evaluasi. Baca petunjuk, lalu kerjakan kuis pendamping.' :
+    last ? 'Model memilih tantangan lanjutan. Ini modul terakhir; lanjutkan dengan skenario lain atau pengayaan.' :
     'Gunakan pemahamanmu untuk mempelajari konsep berikutnya.'
   return {moduleId:target.id,action,reason,title:target.title}
 }
@@ -73,8 +75,28 @@ export function submit(s:State, date:string):State {
   const lesson = c.lessons.find(l=>l.id===draft.moduleId)
   ensure(lesson,'Materi tidak ditemukan.')
   const result = grade(draft.questions,draft.responses,policy)
-  const input = features(result.score,result.correct,result.total,s.history.map(a=>a.result.score))
-  const decision = decide(setup,input,policy)
+  const moduleIds = new Set(c.lessons.map(l=>l.id))
+  const previous = s.history.filter(a=>moduleIds.has(a.moduleId)).map(a=>a.result.score)
+  const input = features(result.score,result.correct,result.total,previous)
+  let decision = decide(setup,input,policy)
+  if (setup.mode==='rules' && lesson.id==='diagnostik') {
+    const first = result.rows.find(r=>r.q.id==='d1')
+    const second = result.rows.find(r=>r.q.id==='d2')
+    const third = result.rows.find(r=>r.q.id==='d3')
+    const fourth = result.rows.find(r=>r.q.id==='d4')
+    if (first && second && third && fourth) {
+      const ready=[first,second,third].filter(r=>r.credit===1).length===3
+      const route=ready ? fourth.credit===1 ? 'advanced' : 'practice' : 'remedial'
+      const labels={
+        remedial:{value:'remedial',title:'Belum siap · penguatan konsep',target:'remedial'},
+        practice:{value:'practice',title:'Siap · tugas praktik Apache',target:'practice'},
+        advanced:{value:'advanced',title:'Menguasai · tantangan multi-domain',target:'advanced'}
+      } as const
+      decision={name:'Kriteria asesmen awal perangkat ajar',demo:false,label:labels[route],error:'',
+        details:ready ? fourth.credit===1 ? 'Tiga prasyarat dan pertanyaan Apache dijawab benar.' : 'Tiga prasyarat dijawab benar; lanjut ke praktik sesuai rencana.' :
+          'Belum semua tiga prasyarat terjawab benar; mulai dari penguatan konsep.'}
+    }
+  }
   const suggestion = recommend(c.lessons,lesson.id,decision,setup)
   const attempt = {date,title:lesson.title,moduleId:lesson.id,policy,result,decision,suggestion,rules:setup.mode==='rules'}
   return freeze({...s,current:lesson.id,history:[attempt,...s.history],draft:null})

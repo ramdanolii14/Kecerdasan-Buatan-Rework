@@ -4,16 +4,24 @@ Pilih **Pengaturan → Model** saat tidak ada kuis aktif. Aplikasi mempunyai tig
 
 | Mode | Keputusan |
 | --- | --- |
-| Aturan nilai | Bawaan tanpa AI. Ambang awal 60 dan 80 berasal dari `src/services/adaptation.py` pada proyek Raisa lama. |
-| Demo sintetis | Pohon keputusan dilatih ulang dari skrip asal. Masukan berurutan adalah nilai kuis, rata-rata sebelumnya, dan jumlah evaluasi sebelumnya. Hasilnya hanya untuk uji alur. |
+| Aturan nilai | Bawaan tanpa AI. Ambang awal 60 dan 80 dipakai untuk memilih paket rekomendasi. |
+| Demo sintetis | Pohon keputusan dilatih dari data buatan. Masukan yang tersedia mencakup nilai kuis, benar/total, rata-rata, dan jumlah evaluasi sebelumnya. Hasilnya hanya untuk uji alur, bukan penilaian siswa. |
 | Model impor | Inferensi lokal dari JSON yang dipilih. Aplikasi tidak bisa membuktikan bahwa berkas itu benar berasal dari Tugas 4. |
+
+## Alur pemilihan tugas
+
+Asesmen awal Web Server berisi empat pertanyaan prasyarat. Setelah dikirim, aplikasi menghitung fitur sesi lalu menjalankan mode rekomendasi. Label model harus dipetakan ke salah satu tujuan: `remedial`, `practice`, atau `advanced`. Pengajar memilih modul tujuan untuk setiap jalur di Pengaturan. Pada kelas bawaan, tujuan awalnya adalah penguatan konsep Web Server, tugas praktik Apache, dan tantangan multi-domain.
+
+Semua jalur membuka petunjuk tugas terlebih dahulu. Evaluasi modul dapat dimulai dari halaman materinya. Dalam mode aturan tanpa AI, asesmen awal mengikuti kriteria pada perangkat ajar: tiga pertanyaan prasyarat menentukan kesiapan, lalu pertanyaan keempat membedakan paket praktik dan tantangan. Mode demo/model impor memakai label yang diprediksi dan pemetaan jalur pengajar. Ceklis pada perangkat ajar adalah kompetensi praktik yang diamati guru; aplikasi tidak menyatakan telah mengobservasi tindakan siswa di server.
+
+Model impor hanya dapat memakai sumber fitur yang tercantum di tabel berikut. Karena skema model Tugas 4 belum diberikan, tidak diasumsikan bahwa fitur agregat nilai mencukupi untuk memprediksi tiap kompetensi praktik. Jika model dilatih per indikator, tambahkan adaptor dan uji yang mengikuti fitur serta preprocessing aslinya sebelum menggunakannya.
 
 ## Langkah pengajar
 
 1. Siapkan metadata pelatihan asli, arti label dan pasangan contoh masukan serta prediksi rujukan. Pilih **Buka model** atau tempel JSON di editor. **Lihat contoh** mengisi editor dengan pohon sintetis.
 2. Gunakan **Atur parameter** untuk mengubah sumber fitur, pusat, skala, judul dan jalur setiap label. Untuk pohon kecil, tersedia kolom ambang cabang. Model linear dapat diubah melalui kolom bobot dan bias. Tekan **Terapkan ke editor**. Gunakan **Uji prediksi** untuk membandingkan vektor dan label dengan keluaran Python. Uji juga kasus di batas keputusan. Percobaan ini tidak masuk ke progres.
 3. Pilih **Model impor**, atur tujuan setiap jalur, kemudian **Simpan pengaturan model**. Perubahan berlaku untuk evaluasi baru. Jika suatu berkas ditolak, konfigurasi tersimpan sebelumnya tetap utuh.
-4. Selesaikan kuis. Bandingkan nilai, label mentah, urutan fitur, dan modul yang dibuka dari rekomendasi. Jika prediksi gagal, nilai tetap tersimpan dan tidak ada pengalihan diam-diam ke mode lain.
+4. Selesaikan asesmen awal. Bandingkan nilai, label mentah, urutan fitur, dan paket tugas yang dibuka dari rekomendasi. Jika prediksi gagal, nilai tetap tersimpan dan tidak ada pengalihan diam-diam ke mode lain.
 5. Untuk melepas model impor, kosongkan editor, pilih **Aturan nilai** dan simpan. Sebelum membagikan paket kelas, pastikan model di dalamnya memang boleh dibagikan.
 
 ## Kontrak `raisa-1`
@@ -52,7 +60,7 @@ Urutan vektor mengikuti array `features`. Periksa rentang mentah opsional `min` 
 - Pohon tunggal memakai simpul `{"index":0,"at":2,"left":{"label":"A"},"right":{"label":"B"}}` dalam properti `tree`. Fitur pertama berindeks 0. Cabang kiri dipilih jika masukan float32 kurang dari atau sama dengan `at`. Kedalaman maksimal 48.
 - Model linear menghitung hasil kali titik setiap baris bobot dengan vektor ditambah bias. Indeks skor tertinggi memilih label. Jika seri, label pertama yang menang. Angka ini tidak ditampilkan sebagai probabilitas.
 - Setiap `value` harus unik dan cocok dengan keluaran asli. `title` adalah penjelasan untuk siswa. `target` menentukan jalur. Jelaskan arti masing-masing label kepada pengajar sebelum pemetaan.
-- `remedial` membuka materi penguatan, `practice` membuka kuis yang tersedia, dan `advanced` membuka materi lanjutan. Tanpa tujuan khusus, penguatan dan latihan memakai modul saat ini. Lanjutan menuju modul berikutnya atau tantangan mengulang contoh di akhir kelas.
+- `remedial` membuka materi penguatan, `practice` membuka petunjuk tugas praktik, dan `advanced` membuka materi/tantangan lanjutan. Setelah membaca petunjuk, murid dapat mengerjakan evaluasi yang tersedia pada modul itu.
 
 ## Konversi dari scikit-learn
 
