@@ -1,0 +1,19 @@
+pkgname=raisa
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Ruang Belajar Adaptif untuk Basis Data'
+arch=('x86_64')
+url='https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework'
+license=('custom')
+depends=('gcc-libs' 'glibc' 'gtk3' 'gstreamer' 'gst-plugins-base-libs' 'libayatana-appindicator' 'openssl' 'webkit2gtk-4.1')
+options=('!strip')
+source=()
+sha256sums=()
+
+package() {
+  install -Dm755 "$startdir/payload/raisa" "$pkgdir/usr/bin/raisa"
+  install -d "$pkgdir/usr/lib/Raisa"
+  cp -a "$startdir/payload/Raisa/." "$pkgdir/usr/lib/Raisa/"
+  install -Dm644 "$startdir/payload/raisa.desktop" "$pkgdir/usr/share/applications/raisa.desktop"
+  install -Dm644 "$startdir/payload/raisa.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/raisa.png"
+}
