@@ -9,5 +9,5 @@ for (const file of readdirSync('src').filter(n=>n.endsWith('.ts'))) {
 const html=readFileSync('src/index.html','utf8').replace('<!--icons-->',readFileSync('assets/icons.svg','utf8'))
 writeFileSync('dist/index.html',html)
 copyFileSync('src/app.css','dist/app.css')
-copyFileSync('assets/database.svg','dist/database.svg')
+copyFileSync('assets/server.svg','dist/server.svg')
 copyFileSync('assets/LICENSE-Lucide.txt','dist/LICENSE-Lucide.txt')
