@@ -58,15 +58,22 @@ jobs:
         if: matrix.platform == 'linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb imagemagick xdotool ./packages/*.deb
-          xvfb-run -a -s "-screen 0 1366x900x24" bash -ec '
-            export WEBKIT_DISABLE_DMABUF_RENDERER=1
+          sudo apt-get install -y xvfb openbox dbus-x11 imagemagick xdotool x11-utils ./packages/*.deb
+          dbus-run-session -- xvfb-run -a -s "-screen 0 1366x900x24" bash -ec '
+            export WEBKIT_DISABLE_DMABUF_RENDERER=1 NO_AT_BRIDGE=1 GDK_BACKEND=x11
+            openbox &
+            sleep 2
             raisa &
             app=$!
-            sleep 9
-            kill -0 "$app"
-            xdotool search --onlyvisible --name "Raisa"
+            for i in {1..45}; do
+              kill -0 "$app"
+              if xdotool search --onlyvisible --pid "$app"; then break; fi
+              sleep 1
+            done
+            sleep 6
+            xwininfo -root -tree
             import -window root evidence/linux.png
+            xdotool search --onlyvisible --pid "$app"
             kill "$app"
           '
       - name: Buka aplikasi Windows
