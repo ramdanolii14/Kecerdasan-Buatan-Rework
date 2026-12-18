@@ -110,7 +110,7 @@ export function grade(questions: readonly Question[], answers: Responses, policy
     ensure(validAnswer(q, answer), 'Periksa jawaban nomor ' + (i + 1) + '.')
     const credit = fraction(q, answer, policy.partial)
     const weight = policy.method === 'equal' ? 1 : q.weight
-    return { q, answer, credit, weight, points: weight * (credit || -policy.penalty / 100) } as const
+    return { q, answer, credit, weight, points: weight * (credit || -policy.penalty / 100 || 0) } as const
   })
   const points = rows.reduce((s, r) => s + r.points, 0)
   const max = rows.reduce((s, r) => s + r.weight, 0)
