@@ -38,7 +38,7 @@ export function list(s:State,quiz=false) {
   return `<section class="panel modules">${s.config.course.lessons.map((l,n)=>{
     const done=completed(s,l.id), draft=s.draft?.moduleId===l.id
     const label=draft?'Sedang dikerjakan':done?'Tuntas':s.read.includes(l.id)?'Sudah dibaca':''
-    const type:Record<string,string>={table:'Table2',keys:'KeyRound',select:'CodeXml',join:'Combine'}
+    const type:Record<string,string>={diagnostik:'ClipboardList','konsep-web':'BookOpen','praktik-apache':'CodeXml','multi-domain':'Combine'}
     return `<button type="button" class="module" data-act="${quiz?'start':'read'}" data-id="${l.id}">
       <span class="tile">${icon(type[l.id]??'BookOpen',22)}</span>
       <span class="grow"><strong>${esc(l.title)}</strong><small>Modul ${num(n)}<i>·</i>${l.questions.length} soal${label?'<i>·</i>'+label:''}</small></span>
@@ -64,14 +64,14 @@ export function home(s:State) {
   const next=s.history[0]?.suggestion
   const resume=s.draft||s.read.length||s.history.length||s.current!==c.lessons[0].id
   const id=s.draft?.moduleId ?? (next && c.lessons.some(l=>l.id===next.moduleId)?next.moduleId:s.current)
-  const action=s.draft?'resume':next?.action==='quiz' && next.moduleId===id?'start':'read'
+  const action=s.draft?'resume':!resume?'start':next?.action==='quiz' && next.moduleId===id?'start':'read'
   return `<div class="intro"><h1>Selamat datang${resume?' kembali':''}!</h1>
-    <p>${context?esc(context):resume?'Lanjutkan dari langkah belajarmu yang terakhir.':'Pilih materi untuk memulai pembelajaran hari ini.'}</p></div>
+    <p>${context?esc(context):resume?'Lanjutkan dari langkah belajarmu yang terakhir.':'Jawab asesmen awal. Hasil rekomendasi menentukan paket belajar berikutnya.'}</p></div>
     <section class="hero">
       <div class="heroCopy"><div class="kicker">${icon('GraduationCap',18)} ${c.lessons.length} modul <i>·</i> ${c.lessons.reduce((n,l)=>n+l.questions.length,0)} soal</div>
       <h2>${esc(c.topic)}</h2><p>${esc(c.description)}</p>
-      ${btn(action,s.draft?'Lanjutkan evaluasi':resume?'Lanjutkan belajar':'Mulai belajar','ArrowRight','flip light',id)}</div>
-      ${c.topic.toLowerCase()==='basis data'?'<div class="art" aria-hidden="true"></div>':''}
+      ${btn(action,s.draft?'Lanjutkan evaluasi':!resume?'Mulai asesmen awal':'Lanjutkan belajar','ArrowRight','flip light',id)}</div>
+      ${c.topic.toLowerCase()==='web server'?'<div class="art" aria-hidden="true"></div>':''}
     </section>
     <div class="homegrid"><div><div class="sectionhead"><h2>Modul pembelajaran</h2>${btn('nav','Lihat semua','ArrowUpRight','bare flip small','1')}</div>
       ${list(s)}</div><div><div class="sectionhead"><h2>Progres belajar</h2></div>${stats(s)}</div></div>`
@@ -131,9 +131,9 @@ export function results(s:State,n:number) {
     `<h3>${esc(d.label?.title)}</h3>${a.rules?'<p>Model AI tidak aktif.</p>':`<p>${esc(d.name)} · Label <b>${esc(d.label?.value)}</b></p>
     <small>${d.demo?'Data sintetis untuk pengujian. Model Tugas 4 belum digunakan.':'Prediksi adalah estimasi berdasarkan masukan saat ini.'}</small>`}
     <p class="lines">${esc(d.details)}</p>`}</section></div>
-    <section class="panel pad"><h2>Rekomendasi berikutnya</h2>
+    <section class="panel pad"><h2>Tugas pilihan rekomendasi</h2>
     ${rec&&dest&&(rec.action==='read'||dest.questions.length)?`<h3>${esc(dest.title)}</h3><p>${esc(rec.reason)}</p>
-    ${btn(rec.action==='quiz'?'start':'read',rec.action==='quiz'?'Kerjakan latihan':'Baca materi','ArrowRight','primary flip',dest.id)}`:'<p>Rekomendasi belum tersedia. Pilih materi secara manual.</p>'}
+    ${btn(rec.action==='quiz'?'start':'read',rec.action==='quiz'?'Kerjakan latihan':d.label?.target==='practice'?'Lihat petunjuk tugas':'Baca materi pilihan','ArrowRight','primary flip',dest.id)}`:'<p>Rekomendasi belum tersedia. Pilih materi secara manual.</p>'}
     ${original?.questions.length?btn('start','Ulangi evaluasi','RotateCcw','bare',a.moduleId):btn('nav','Semua materi','BookOpen','bare','1')}</section>
     ${p.review?`<h2>Pembahasan jawaban</h2>${r.rows.map(({q,answer,points,weight,credit},i)=>`<details class="panel review"><summary>${i+1}. ${esc(q.prompt)}</summary>
       <strong>${credit===1?'Benar':credit?'Sebagian benar':'Perlu ditinjau'} · ${fmt(points)} / ${fmt(weight)} poin</strong>
