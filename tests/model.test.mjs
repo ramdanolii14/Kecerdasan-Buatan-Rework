@@ -44,18 +44,21 @@ function finish(s, correct){
 test('Aturan, demo, model impor dan tujuan khusus benar-benar mengubah langkah berikutnya',()=>{
   checkConfig(initial.config)
   assert.equal(finish(initial,0).history[0].suggestion.action,'read')
-  assert.equal(finish(initial,3).history[0].suggestion.action,'quiz')
-  assert.equal(finish(initial,4).history[0].suggestion.moduleId,'keys')
-  const demo={...initial,config:{...initial.config,setup:{...initialSetup,mode:'demo'}}}
+  assert.equal(finish(initial,2).history[0].decision.label.title,'Belum siap · penguatan konsep')
+  assert.equal(finish(initial,3).history[0].decision.label.title,'Siap · tugas praktik Apache')
+  assert.equal(finish(initial,4).history[0].decision.label.title,'Menguasai · tantangan multi-domain')
+  assert.equal(finish(initial,3).history[0].suggestion.moduleId,'praktik-apache')
+  assert.equal(finish(initial,4).history[0].suggestion.moduleId,'multi-domain')
+  const demo={...initial,config:{...initial.config,setup:{...initial.config.setup,mode:'demo'}}}
   const first=finish(demo,4)
   assert.equal(first.history[0].decision.label.value,'practice')
   const next=finish(first,4)
-  assert.equal(next.history[0].suggestion.moduleId,'keys')
+  assert.equal(next.history[0].suggestion.moduleId,'multi-domain')
   assert.equal(finish(demo,0).history[0].decision.label.value,'remedial')
   assert.equal(first.history.length,1)
-  const setup={...initialSetup,mode:'model',custom,routes:{...initialSetup.routes,advanced:'join'}}
+  const setup={...initialSetup,mode:'model',custom,routes:{...initialSetup.routes,advanced:'multi-domain'}}
   const result=finish({...initial,config:{...initial.config,setup}},3)
-  assert.equal(result.history[0].suggestion.moduleId,'join')
+  assert.equal(result.history[0].suggestion.moduleId,'multi-domain')
   assert.equal(result.history[0].decision.demo,false)
   assert.deepEqual(validateState(JSON.parse(JSON.stringify(result))),result)
   const damaged=structuredClone(result)
