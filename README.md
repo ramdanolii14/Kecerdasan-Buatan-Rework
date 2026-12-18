@@ -1,70 +1,144 @@
-# Raisa · Ruang Belajar Adaptif
+# Raisa — Ruang Belajar Adaptif
 
-Aplikasi pembelajaran **Web Server** berbahasa Indonesia untuk Linux, Windows, dan Android. Murid menjawab asesmen awal; hasil mode rekomendasi menentukan paket penguatan konsep, praktik Apache, atau tantangan multi-domain yang dibuka berikutnya. Materi diadaptasi dari perangkat ajar Fase F/Kelas XI yang diberikan pengguna. Identitas sekolah tujuan di Gorontalo sengaja dibiarkan kosong.
+Raisa adalah aplikasi belajar lintas perangkat untuk **Web Server**. Murid menjawab asesmen, aplikasi menghitung hasilnya, lalu mode rekomendasi memilih materi atau paket tugas yang sesuai. Pengajar dapat mengubah materi, bank soal, rumus nilai, sumber prediksi, dan tujuan setiap rekomendasi.
 
-## Pasang dan mulai
+Aplikasi dibuat dengan TypeScript dan Tauri 2/Rust untuk Linux, Windows, dan Android. Logika domain memakai tipe `readonly`, pembaruan data berbasis salinan, serta pembekuan objek saat runtime. Data disimpan di perangkat; tidak diperlukan akun atau koneksi internet untuk kegiatan belajar setelah aplikasi terpasang.
 
-Unduh satu pemasang sesuai perangkat dari [prarilis v1.0.0](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/tag/v1.0.0) atau gunakan tautan langsung berikut. Aset `SHA256SUMS.txt` pada halaman prarilis mencakup semua pemasang.
+> **Status model:** artefak model AI Tugas 4 belum tersedia. Bawaan aplikasi adalah aturan nilai yang transparan. Demo sintetis disediakan untuk mencoba alur. Impor model asli tersedia ketika berkas model beserta skema fitur dan preprocessing-nya sudah dimiliki.
 
-| Sistem | Unduhan | Cara menjalankan |
+## Unduh dan pasang
+
+Semua paket adalah prarilis. Buka [halaman rilis v1.0.0](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/tag/v1.0.0) untuk berkas terbaru dan `SHA256SUMS.txt`.
+
+| Perangkat | Pemasang | Cara memasang |
 | --- | --- | --- |
-| Arch Linux x86_64 | [Raisa-archlinux-x86_64.pkg.tar.zst](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/Raisa-archlinux-x86_64.pkg.tar.zst) | Dari folder unduhan, jalankan `sudo pacman -U ./Raisa-archlinux-x86_64.pkg.tar.zst`. Pacman memasang dependensi resmi yang diperlukan. |
-| Debian atau Ubuntu x64 | [Raisa-linux-amd64.deb](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/Raisa-linux-amd64.deb) | Dari folder unduhan, jalankan `sudo apt install ./Raisa-linux-amd64.deb` lalu buka Raisa. Paket memerlukan GTK 3 dan WebKitGTK 4.1. |
-| Windows 10 atau 11 x64 | [Raisa-windows-x64.exe](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/Raisa-windows-x64.exe) | Buka `Raisa-windows-x64.exe`, pasang untuk pengguna saat ini, lalu buka Raisa dari Start. Pemasang belum memiliki sertifikat penerbit. |
-| Android ARM64, ARMv7 atau x86-64 | [Raisa-android.apk](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/Raisa-android.apk) | Buka `Raisa-android.apk` dari pengelola berkas. Gunakan Android System WebView yang mutakhir. |
+| Arch Linux x86_64 | [Raisa-archlinux-x86_64.pkg.tar.zst](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/Raisa-archlinux-x86_64.pkg.tar.zst) | Jalankan `sudo pacman -U ./Raisa-archlinux-x86_64.pkg.tar.zst`. Pacman memasang dependensi resmi. |
+| Debian/Ubuntu x64 | [Raisa-linux-amd64.deb](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/Raisa-linux-amd64.deb) | Jalankan `sudo apt install ./Raisa-linux-amd64.deb`, lalu buka Raisa. Memerlukan GTK 3 dan WebKitGTK 4.1. |
+| Windows 10/11 x64 | [Raisa-windows-x64.exe](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/Raisa-windows-x64.exe) | Buka EXE dan ikuti petunjuk. Pemasang belum memiliki sertifikat penerbit komersial. |
+| Android ARM64, ARMv7, x86-64 | [Raisa-android.apk](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/Raisa-android.apk) | Buka APK dari pengelola berkas dan gunakan Android System WebView yang mutakhir. |
 
-Aplikasi bekerja luring. Instalasi awal mungkin memerlukan jaringan untuk dependensi sistem atau WebView2. Aset `SHA256SUMS.txt` di prarilis memuat checksum semua pemasang, termasuk Arch; berkas [checksum sumber](docs/SHA256SUMS.txt) mencakup tiga pemasang awal. APK prototipe ditandatangani dengan kunci uji sementara yang berbeda untuk tiap build. Sebelum mengganti APK, **ekspor cadangan lebih dahulu**. Android bisa meminta versi lama dihapus jika tanda tangan berbeda. Untuk distribusi produksi gunakan kunci rilis tetap milik pengembang dan simpan di luar repositori.
+Unduh [SHA256SUMS.txt](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/SHA256SUMS.txt) untuk memeriksa integritas pemasang. APK saat ini ditandatangani dengan kunci uji sementara; kunci dapat berbeda pada build berikutnya. Ekspor cadangan sebelum mengganti APK. Untuk distribusi produksi, pengembang perlu memakai kunci rilis tetap yang disimpan di luar repositori.
 
-### Alur murid
+## Alur belajar murid
 
-1. Tekan **Mulai asesmen awal** dan jawab empat pertanyaan prasyarat.
-2. Kirim jawaban. Di **Hasil Belajar**, lihat nilai, mode rekomendasi, dan paket tugas yang dipilih dari hasil prediksi.
-3. Buka petunjuk tugas dan materi yang direkomendasikan, lalu kerjakan evaluasi atau praktiknya. Paket kelas memuat penguatan konsep, praktik satu web server Apache, serta tantangan multi-domain dan subdomain.
-4. Di **Progres**, tinjau materi dan riwayat. Ceklis kinerja praktik pada perangkat ajar adalah penilaian observasi guru; kuis aplikasi tidak mengklaim telah menilai praktik server secara otomatis.
+1. Dari Beranda, pilih **Mulai asesmen awal**. Jawab empat pertanyaan tentang pemasangan Apache2, penyuntingan konfigurasi, akses web dari klien, dan paket web server.
+2. Kirim jawaban. **Hasil Belajar** menampilkan nilai, sumber rekomendasi yang aktif, alasan/fitur prediksi, dan paket pembelajaran yang dipilih.
+3. Buka petunjuk atau materi pilihan. Paket yang disiapkan mencakup penguatan konsep web server, praktik satu web server Apache, serta tantangan multi-domain dan subdomain.
+4. Baca materi, tandai sebagai sudah dibaca bila diinginkan, lalu mulai evaluasi modul. Jawaban tersimpan otomatis selama sesi; murid dapat berpindah antarsoal, menjeda, atau melanjutkan.
+5. Tinjau nilai, perhitungan, jawaban, kunci, pembahasan, dan riwayat pada **Progres**. Modul ditandai tuntas setelah mencapai batas nilai tuntas.
 
-### Kustomisasi pengajar
+Navigasi utama terdiri dari **Beranda**, **Materi Pembelajaran**, **Evaluasi**, **Hasil Belajar**, **Progres**, dan **Pengaturan**.
 
-Gunakan **Pengaturan**. Selesaikan atau batalkan dulu kuis yang aktif agar perubahan kunci tidak mengubah sesi berjalan.
+### Materi yang tersedia
 
-| Bagian | Yang bisa diubah |
+Materi diadaptasi dari perangkat ajar *Membangun Web Server*, Fase F/Kelas XI/Semester III, 24 JP. Identitas sekolah tujuan dibiarkan kosong agar dapat diisi pengajar.
+
+| Modul | Isi dan tujuan |
 | --- | --- |
-| Materi | Topik, sasaran, identitas sekolah, kurikulum, urutan, tujuan, isi, contoh, ringkasan, dan sumber modul |
-| Bank soal | Modul, jenis isian, opsi, satu atau beberapa kunci, sinonim, aturan kapitalisasi, toleransi angka, bobot, pembahasan, urutan dan duplikasi soal |
-| Penilaian | Bobot per soal atau setara, kredit parsial, penalti, pembulatan, nilai tuntas, dua batas rekomendasi, pengacakan, jumlah soal dan visibilitas kunci |
-| Model | Mode rekomendasi, impor dan uji model JSON, parameter, urutan serta skala fitur, pemetaan label dan tujuan belajar |
-| Data & tema | Terang, gelap, otomatis, ekspor/impor kelas, cadangan lengkap dan reset progres |
+| Asesmen awal Web Server | Empat pertanyaan prasyarat untuk menentukan langkah belajar berikutnya. |
+| Penguatan konsep web server | Pengertian, fungsi, alur permintaan klien, Apache2, alamat dan port, serta DocumentRoot. |
+| Tugas praktik: satu web server Apache | Rangkaian praktik Debian: menyiapkan server-klien, memasang Apache2, membuat halaman, mengatur VirtualHost/DocumentRoot, dan menguji dari klien. |
+| Tantangan: multi-domain dan subdomain | IP alias/secondary IP, direktori halaman terpisah, VirtualHost, beberapa DocumentRoot, dan uji situs dari klien tanpa DNS server. |
 
-Nilai dihitung dari jumlah poin dibagi jumlah bobot lalu dikali 100. Nilai negatif dijadikan nol dan hasil dibulatkan sebelum dibandingkan dengan nilai tuntas. Jika nilai parsial diaktifkan, proporsi jawaban jamak adalah jumlah pilihan benar dikurangi pilihan keliru, dibagi banyaknya kunci. Jawaban tanpa kredit dikenai penalti sesuai persentase bobot soal. Nilai tuntas awal 70. Pada asesmen awal, mode aturan mengikuti kriteria perangkat ajar: jika tiga pertanyaan prasyarat benar, pertanyaan keempat membedakan jalur praktik dan tantangan; selain itu murid mendapat penguatan konsep. Evaluasi modul berikutnya memakai batas rekomendasi 60 dan 80 yang dapat diubah.
+Bank bawaan berisi 17 soal: 4 asesmen awal dan 13 soal evaluasi/pengayaan. Ceklis praktik dari perangkat ajar adalah penilaian observasi guru; Raisa tidak mengklaim mengukur konfigurasi server nyata secara otomatis. Praktik sebaiknya dilakukan pada mesin virtual/jaringan latihan yang disiapkan pengajar.
 
-## Status prediksi
+## Rekomendasi belajar dan model
 
-**Artefak model Tugas 4 belum diberikan.** Saat pertama dibuka, aplikasi memakai aturan nilai tanpa AI. Untuk mendemonstrasikan alur pemilihan paket, pilih **Pengaturan → Model → Demo sintetis dari Raisa** dan simpan. Mode ini memakai data sintetis dan bukan penilaian kemampuan nyata. Saat model Tugas 4 tersedia, impor melalui panel yang sama dan cocokkan fitur, preprocessing, label, dan mapping tujuan dengan pipeline pelatihan aslinya.
+Di **Pengaturan → Model**, pengajar memilih salah satu dari tiga sumber rekomendasi:
 
-Mode impor menerima JSON `raisa-1` berupa pohon keputusan atau model linear dengan transformasi numerik yang didukung. Untuk memasang model asli, ikuti [kontrak fitur, konverter dan cara validasi](docs/MODEL.md). Untuk mencoba editor tanpa menulis JSON, tekan **Lihat contoh → Atur parameter** lalu **Terapkan ke editor → Uji prediksi**. Contoh ini tetap bertanda sintetis. Verifikasi algoritma, fitur, praproses, label, metrik dan contoh keluaran asli sebelum penilaian akademik.
+| Mode | Cara kerja | Kapan digunakan |
+| --- | --- | --- |
+| Aturan nilai tanpa AI | Membandingkan nilai dengan batas yang ditetapkan, kecuali asesmen awal yang mengikuti kriteria prasyarat perangkat ajar. | Mode awal yang dapat dijelaskan dan dipakai tanpa model. |
+| Demo sintetis dari Raisa | Menjalankan pohon keputusan contoh dari data sintetis. | Memeriksa alur model, fitur, label, dan paket tugas. Bukan prediksi kemampuan murid. |
+| Model impor | Membaca model JSON lokal berformat `raisa-1`. | Aktifkan setelah model asli dan pipeline praprosesnya tersedia. Tidak ada fallback diam-diam ke demo bila model gagal. |
 
-## Data dan batas penggunaan
+Pada mode aturan untuk asesmen awal: jika tiga pertanyaan prasyarat belum semuanya benar, murid diarahkan ke penguatan konsep. Jika ketiganya benar, pertanyaan Apache keempat membedakan praktik Apache dari tantangan multi-domain. Pengajar dapat mengubah paket tujuan untuk hasil penguatan, praktik, dan tantangan.
 
-- Satu profil per penyimpanan lokal WebView. Tidak ada akun, pengiriman data ke server atau sinkronisasi otomatis. Ukuran data aplikasi dibatasi 4.000.000 bita dan juga tunduk pada kuota sistem.
-- Untuk meneruskan belajar di perangkat lain, **Ekspor cadangan** lalu **Pulihkan data** di perangkat tujuan. Untuk membagikan materi dan soal tanpa riwayat, gunakan **Ekspor kelas** lalu **Impor kelas**. Impor mengganti data perangkat setelah konfirmasi.
-- Saat pembaruan ini dibuka dengan kelas bawaan Basis Data versi lama, materi diganti ke perangkat ajar Web Server; tema, kebijakan, model, dan riwayat nilai tetap disimpan. Hasil dari kelas lama tidak dipakai sebagai riwayat fitur model di kelas Web Server.
-- Berkas JSON dapat dibaca langsung, termasuk kunci jawaban dan konfigurasi model. Simpan cadangan secara pribadi. Pengaturan terbuka untuk pengguna perangkat. Gunakan untuk pembelajaran dan latihan, bukan untuk ujian yang memerlukan kerahasiaan kunci.
-- Riwayat menyimpan salinan soal dan kebijakan saat dikirim. Menghapus modul tidak mengubah nilai terdahulu. Berkas TinyDB versi lama tetap terpisah dan tidak ditimpa.
+Untuk asesmen modul lainnya, masukan model mencakup nilai kuis, jumlah benar, total soal, jumlah tidak benar penuh, jumlah evaluasi sebelumnya, dan rata-rata nilai sebelumnya dalam kelas yang sama. Mode aturan memakai dua batas rekomendasi: di bawah batas pertama untuk penguatan, antara batas untuk latihan, dan mulai batas kedua untuk lanjutan. Nilai bawaan batas rekomendasi adalah 60 dan 80.
 
-## Kode dan pengujian
+Model impor mendukung pohon keputusan atau model linear. Pengajar dapat membuka JSON, mengedit parameter model, mencoba contoh, dan menguji prediksi dengan angka yang dimasukkan sendiri. Pengujian model dari editor tidak masuk ke riwayat murid. Nama dan urutan fitur, sumber fitur, skala/pusat, label, koefisien atau batas pohon, preprocessing, serta tujuan tiap label harus cocok dengan model hasil pelatihan. Format dan petunjuk konversi dijelaskan dalam [docs/MODEL.md](docs/MODEL.md).
 
-Rework dari [KecerdasanBuatan-Raisa](https://github.com/ramdanolii14/KecerdasanBuatan-Raisa/tree/2a384ca878cf167773935cfbb2ea55a8b4f67fc8). Tauri 2 dan Rust membungkus antarmuka TypeScript menjadi aplikasi native berbasis WebView. Data domain menggunakan tipe `readonly`, pembaruan melalui salinan dan pembekuan rekursif saat runtime. Python hanya dipakai untuk alat pelatihan demo sintetis, konversi dan verifikasi pengembang.
+## Fitur pengajar dan kustomisasi
 
-| Lokasi | Fungsi |
+Buka **Pengaturan**. Perubahan konten tidak diterapkan pada kuis yang sedang berlangsung; selesaikan atau batalkan sesi terlebih dahulu.
+
+### Materi dan kelas
+
+Pada tab **Materi**, pengajar dapat mengubah topik, deskripsi beranda, tingkat/kelas, identitas sekolah, kurikulum, dan urutan modul. Setiap modul dapat ditambah, diedit, diurutkan ulang, atau dihapus, dengan isian:
+
+- judul dan tujuan belajar;
+- isi materi;
+- contoh atau kode;
+- ringkasan;
+- sumber bacaan.
+
+### Bank soal
+
+Pada tab **Bank soal**, soal dapat ditambah, diedit, disalin, dihapus, atau diurutkan. Tersedia empat jenis jawaban:
+
+- **Pilihan tunggal** — satu kunci benar.
+- **Pilih beberapa** — satu atau beberapa kunci benar.
+- **Isian singkat** — menerima satu atau beberapa variasi kunci; kapitalisasi dapat dibedakan atau diabaikan.
+- **Jawaban angka** — kunci numerik dengan toleransi selisih.
+
+Untuk tiap soal, pengajar mengatur teks pertanyaan, opsi, kunci, bobot, toleransi jika berupa angka, serta pembahasan. Maksimal 200 soal per modul. Pengacakan dapat mengambil urutan soal dan opsi yang berbeda tanpa mengubah bank maupun kunci tersimpan.
+
+### Perhitungan nilai dan evaluasi
+
+Tab **Penilaian** memiliki pengaturan:
+
+- bobot masing-masing soal atau bobot setara;
+- nilai parsial pilihan jamak;
+- penalti untuk jawaban tanpa kredit;
+- jumlah angka desimal dan nilai minimum tuntas;
+- batas mulai latihan dan batas mulai materi lanjutan;
+- jumlah maksimum soal per sesi (0 berarti semua soal);
+- pengacakan soal dan pilihan;
+- tampilkan atau sembunyikan kunci dan pembahasan setelah evaluasi.
+
+Rumus nilai adalah:
+
+```text
+nilai = maks(0, jumlah poin ÷ jumlah bobot × 100)
+```
+
+Nilai dibulatkan sesuai pengaturan, kemudian dibandingkan dengan batas tuntas. Jawaban benar mendapat bobot penuh. Jika nilai parsial aktif untuk soal pilihan jamak, kredit dihitung sebagai `(pilihan benar − pilihan keliru) ÷ jumlah kunci`, dengan nilai minimum nol. Jawaban tanpa kredit mendapat pengurangan sebesar persentase penalti dari bobot soal. Jika metode bobot setara dipilih, bobot setiap soal dianggap sama.
+
+### Data kelas, progres, dan tema
+
+Pada tab **Data & tema**, pengajar dapat memilih tema terang, gelap, atau mengikuti sistem; mengekspor cadangan lengkap; memulihkan cadangan; mengekspor/impor paket kelas; atau menghapus progres.
+
+- **Cadangan lengkap** mencakup kelas, pengaturan, sesi/riwayat dan progres. Pemulihan mengganti data lokal di perangkat tujuan.
+- **Paket kelas** mencakup materi, soal, kunci, kebijakan penilaian, dan model pilihan, tetapi tidak membawa riwayat murid. Cocok untuk membagikan konfigurasi kelas.
+- **Reset progres** menghapus riwayat dan sesi evaluasi, sementara materi dan pengaturan tetap ada.
+
+## Data, privasi, dan batasan
+
+- Data tersimpan pada penyimpanan lokal aplikasi/WebView. Tidak ada akun, server aplikasi, atau sinkronisasi otomatis.
+- Untuk berpindah perangkat, ekspor cadangan lalu pulihkan di perangkat tujuan. Untuk membagikan isi kelas saja, gunakan ekspor/impor kelas.
+- JSON ekspor dapat dibaca langsung dan mencakup kunci jawaban serta konfigurasi model. Simpan berkas dengan aman. Pengaturan terbuka untuk pengguna perangkat, sehingga aplikasi ini tidak ditujukan untuk ujian yang memerlukan kerahasiaan kunci.
+- Riwayat menyimpan salinan soal dan kebijakan pada saat evaluasi dikirim. Menghapus modul tidak mengubah nilai terdahulu.
+- Saat data bawaan Basis Data versi lama dimigrasikan, kelas diganti dengan materi Web Server. Tema, kebijakan, model, dan riwayat dipertahankan; nilai kelas lama tidak digunakan sebagai riwayat fitur pada kelas baru.
+- Nilai kuis hanya mengukur jawaban kuis. Penilaian kompetensi praktik server tetap memerlukan pemeriksaan/observasi guru.
+- Aplikasi lintas platform memakai WebView sistem masing-masing. Build Android saat ini memakai kunci uji sementara; installer Windows belum ditandatangani penerbit komersial.
+
+## Pengembangan dan pengujian
+
+Repo ini adalah rework dari [KecerdasanBuatan-Raisa](https://github.com/ramdanolii14/KecerdasanBuatan-Raisa/tree/2a384ca878cf167773935cfbb2ea55a8b4f67fc8). Tauri 2 menyediakan pembungkus aplikasi native; TypeScript mengatur alur belajar dan model, sedangkan host native ditulis dengan Rust.
+
+| Lokasi | Peran |
 | --- | --- |
-| `src/course.ts` | Asesmen awal empat soal, tiga paket materi/tugas, dan 13 soal penguatan/evaluasi; sumbernya perangkat ajar Web Server yang diberikan pengguna |
-| `src/quiz.ts`, `src/model.ts`, `src/state.ts` | Validasi, penilaian, inferensi, pemetaan adaptasi dan status |
-| `src/views.ts`, `src/studio.ts`, `src/app.ts`, `src/storage.ts` | Alur siswa, editor, interaksi dan penyimpanan |
-| `src-tauri/` | Host native Rust dan izin dialog berkas |
-| `packaging/arch/` | Resep PKGBUILD dan panduan paket Arch Linux |
-| `assets/` | Ilustrasi server dan klien serta [lisensi ikon Lucide](assets/LICENSE-Lucide.txt) |
-| `tools/` dan `tests/` | Kompilasi, konversi model, uji unit, kesetaraan dan alur antarmuka |
+| `src/course.ts` | Materi, tujuan, sumber, asesmen awal, bank soal dan pembahasan bawaan. |
+| `src/quiz.ts` | Tipe soal, validasi jawaban, pengacakan, kebijakan dan perhitungan nilai. |
+| `src/model.ts`, `src/model-editor.ts`, `src/demo.ts` | Fitur, validasi/inferensi model, editor, dan contoh sintetis. |
+| `src/state.ts`, `src/storage.ts` | Status belajar, rekomendasi, penyimpanan lokal, migrasi, dan validasi cadangan. |
+| `src/views.ts`, `src/studio.ts`, `src/app.ts` | Layar murid, pengaturan pengajar, navigasi, dan interaksi. |
+| `src-tauri/` | Host native Tauri/Rust dan izin dialog berkas. |
+| `packaging/arch/` | PKGBUILD dan panduan paket Arch Linux. |
+| `assets/` | Ikon, ilustrasi server, serta lisensi aset. |
+| `tools/`, `tests/` | Build, konverter model, uji domain, paritas model dan alur UI. |
 
-Untuk pengembangan gunakan Node.js 24 dan npm. Instal prasyarat platform pada [panduan Tauri](https://v2.tauri.app/start/prerequisites/) untuk membuat paket native.
+Gunakan Node.js 24 dan npm. Untuk menjalankan aplikasi dalam mode pengembangan, pasang dulu prasyarat OS sesuai [panduan Tauri](https://v2.tauri.app/start/prerequisites/):
 
 ```sh
 npm install
@@ -75,7 +149,9 @@ npm run tauri -- icon assets/raisa.svg
 npm run tauri -- dev
 ```
 
-Untuk pratinjau antarmuka saja gunakan `python -m http.server 4173 --directory dist --bind 127.0.0.1` setelah build. Untuk Linux gunakan `npm run tauri -- build --bundles deb` dan untuk Windows gunakan `npm run tauri -- build --bundles nsis` pada OS yang bersangkutan. Langkah Android termasuk inisialisasi proyek, pemilihan ABI dan penandatanganan tersedia di [workflow paket](.github/workflows/packages.yml).
+Untuk membangun installer, gunakan OS target sesuai workflow. Debian/Ubuntu: `npm run tauri -- build --bundles deb`; Windows: `npm run tauri -- build --bundles nsis`. Proses Android diotomatisasi oleh [workflow paket native](.github/workflows/packages.yml). Paket Arch dibangun dan dipasang uji di [workflow prarilis](.github/workflows/prerelease.yml).
+
+Uji UI dan kesetaraan demo yang memerlukan dependensi tambahan:
 
 ```sh
 npm install --no-save playwright@1.56.1
@@ -85,4 +161,4 @@ python -m pip install numpy==2.3.5 scikit-learn==1.8.0
 python tests/parity.py
 ```
 
-Lihat [bukti uji fungsi](docs/PENGUJIAN.md) dan [skenario serta kuesioner minimal 10 responden](docs/USABILITY.md). Uji pengguna nyata belum dilaksanakan. Hasil pengujian teknis tidak menggantikan tanggapan responden.
+Lihat [bukti uji teknis](docs/PENGUJIAN.md), [kontrak model](docs/MODEL.md), dan [skenario uji kegunaan](docs/USABILITY.md). Uji pengguna nyata belum dilaksanakan; hasil teknis tidak menggantikan evaluasi murid/guru.
