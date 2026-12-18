@@ -1,0 +1,3 @@
+d73cccbdb5825b9acd699fd5e5ea3bab9b0e10b44cef1668db1b78e9f9c74a21  Raisa-linux-amd64.deb
+555fd3814ba53afe3359f83bffd0c00362f6a1ed8f4375c984fc4c0bf5658425  Raisa-windows-x64.exe
+998077e332ea1583815cc0bdaf2f953d48333c4e1b4e59932a1ceb8211c49fe7  Raisa-android.apk

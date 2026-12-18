@@ -21,7 +21,7 @@ Skenario interaksi membuka beranda, membaca modul pertama, menandai materi, mena
 ## Pemasang native
 
 - [Hasil pembuatan paket dan pemeriksaan tanda tangan](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/actions/runs/50233794146)
-- [Pemasangan dan bukti navigasi Android](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/actions/runs/50233881131)
+- [Uji ketiga pemasang dan navigasi Android](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/actions/runs/50235414486)
 
 Tes instalasi memeriksa SHA-256 setiap berkas sebelum pemasangan. Screenshot menampilkan beranda awal dengan progres kosong. Hasil pengujian paket terbatas pada sistem berikut.
 
@@ -31,7 +31,7 @@ Tes instalasi memeriksa SHA-256 setiap berkas sebelum pemasangan. Screenshot men
 | Windows Server 2025 x64 di GitHub Actions | Pasang EXE, periksa proses dan tampilan isi beranda pada jendela aplikasi. |
 | Emulator Android 15 API 35 x86-64 | Pasang dan jalankan APK, periksa bilah navigasi tiga tombol dan buka menu bawah. |
 
-[Verifikasi tambahan untuk tampilan Windows dan Linux](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/actions/runs/50234275566). Tes Windows menunggu isi beranda setelah proses aplikasi terbuka. Dalam proses tambahan itu, pengambilan XML aksesibilitas Android sempat gagal. Uji navigasi untuk APK yang sama berhasil di proses sebelumnya. Pemeriksaan selanjutnya memakai perpindahan menu yang terlihat langsung di layar emulator.
+**Perbaikan selama pengujian.** Versi awal menempatkan menu bawah di belakang tombol Android. Paket ini memakai batas tampilan native untuk tombol sistem dan papan ketik. Pada beberapa komputer uji, jendela muncul sebelum WebView menampilkan materi. Tes Windows kini menunggu area isi beranda. Tes Android menunggu penanda tab aktif sebelum mengetuk menu berikutnya sehingga waktu mulai emulator tidak disamakan dengan waktu siap aplikasi.
 
 ## Batas bukti
 

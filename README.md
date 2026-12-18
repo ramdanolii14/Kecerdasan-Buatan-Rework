@@ -6,13 +6,13 @@ Aplikasi pembelajaran **Basis Data** berbahasa Indonesia untuk Linux, Windows, d
 
 ## Pasang dan mulai
 
-Unduh ZIP sesuai perangkat dari [paket versi 1.0.0 di GitHub Actions](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/actions/runs/50233794146). Masuk ke GitHub bila diminta, ekstrak arsip dan pilih pemasang di bawah. Setiap ZIP menyertakan `SHA256SUMS.txt`. Artefak Actions memiliki masa retensi. Setelah kedaluwarsa, pemilik repo dapat menjalankan kembali alur **Paket native**.
+Unduh satu pemasang sesuai perangkat dari [prarilis v1.0.0](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/tag/v1.0.0) atau gunakan tautan langsung berikut. [Checksum SHA-256](docs/SHA256SUMS.txt) tersedia untuk memeriksa unduhan.
 
 | Sistem | Unduhan | Cara menjalankan |
 | --- | --- | --- |
-| Debian atau Ubuntu x64 | [Raisa-linux](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/actions/runs/50233794146/artifacts/17197988760) | Dari folder hasil ekstraksi, jalankan `sudo apt install ./Raisa-linux-amd64.deb` lalu buka Raisa. Paket memerlukan GTK 3 dan WebKitGTK 4.1. |
-| Windows 10 atau 11 x64 | [Raisa-windows](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/actions/runs/50233794146/artifacts/17198523224) | Buka `Raisa-windows-x64.exe`, pasang untuk pengguna saat ini, lalu buka Raisa dari Start. Pemasang belum memiliki sertifikat penerbit. |
-| Android ARM64, ARMv7 atau x86-64 | [Raisa-android](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/actions/runs/50233794146/artifacts/17198843336) | Buka `Raisa-android.apk` dari pengelola berkas. Gunakan Android System WebView yang mutakhir. |
+| Debian atau Ubuntu x64 | [Raisa-linux-amd64.deb](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/Raisa-linux-amd64.deb) | Dari folder unduhan, jalankan `sudo apt install ./Raisa-linux-amd64.deb` lalu buka Raisa. Paket memerlukan GTK 3 dan WebKitGTK 4.1. |
+| Windows 10 atau 11 x64 | [Raisa-windows-x64.exe](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/Raisa-windows-x64.exe) | Buka `Raisa-windows-x64.exe`, pasang untuk pengguna saat ini, lalu buka Raisa dari Start. Pemasang belum memiliki sertifikat penerbit. |
+| Android ARM64, ARMv7 atau x86-64 | [Raisa-android.apk](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/Raisa-android.apk) | Buka `Raisa-android.apk` dari pengelola berkas. Gunakan Android System WebView yang mutakhir. |
 
 Aplikasi bekerja luring. Instalasi awal mungkin memerlukan jaringan untuk dependensi sistem atau WebView2. APK prototipe ditandatangani dengan kunci uji sementara yang berbeda untuk tiap build. Sebelum mengganti APK, **ekspor cadangan lebih dahulu**. Android bisa meminta versi lama dihapus jika tanda tangan berbeda. Untuk distribusi produksi gunakan kunci rilis tetap milik pengembang dan simpan di luar repositori.
 
