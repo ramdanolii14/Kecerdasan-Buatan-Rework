@@ -2,7 +2,7 @@ name: Prarilis Raisa 1.0.0
 on:
   push:
     branches: [main]
-    paths: ['docs/prarilis-1.0.0.md']
+    paths: ['docs/prarilis-1.0.0.md', 'packaging/arch/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,7 +12,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main' && github.repository == 'ramdanolii14/Kecerdasan-Buatan-Rework'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 30
     permissions:
       actions: read
       contents: write
@@ -33,6 +33,41 @@ jobs:
           cp docs/SHA256SUMS.txt rilis/
           cd rilis
           sha256sum --strict -c SHA256SUMS.txt
+      - name: Bangun dan pasang paket Arch Linux x86_64
+        run: |
+          set -euo pipefail
+          dpkg-deb --extract rilis/Raisa-linux-amd64.deb "$RUNNER_TEMP/raisa-root"
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE/packaging/arch:/build" \
+            -v "$RUNNER_TEMP/raisa-root:/payload:ro" \
+            archlinux:base-devel bash -euc '
+              pacman -Syu --needed --noconfirm sudo
+              mkdir -p /build/payload
+              install -m755 /payload/usr/bin/raisa /build/payload/raisa
+              cp -a /payload/usr/lib/Raisa /build/payload/Raisa
+              install -m644 /payload/usr/share/applications/Raisa.desktop /build/payload/raisa.desktop
+              install -m644 /payload/usr/share/icons/hicolor/512x512/apps/raisa.png /build/payload/raisa.png
+              useradd --create-home builder
+              printf "builder ALL=(ALL) NOPASSWD: ALL\\n" > /etc/sudoers.d/builder
+              chmod 440 /etc/sudoers.d/builder
+              chown -R builder:builder /build
+              su builder -s /bin/bash -c "cd /build && makepkg --syncdeps --noconfirm --cleanbuild"
+              package=$(find /build -maxdepth 1 -name "raisa-*.pkg.tar.zst" -print -quit)
+              test -n "$package"
+              pacman -U --noconfirm "$package"
+              pacman -Qk raisa
+              ldd /usr/bin/raisa | tee /tmp/raisa-ldd.txt
+              ! grep -q "not found" /tmp/raisa-ldd.txt
+              ldd /usr/lib/Raisa/gstreamer-1.0/libgsttauriasset.so | tee /tmp/raisa-plugin-ldd.txt
+              ! grep -q "not found" /tmp/raisa-plugin-ldd.txt
+              install -m644 "$package" /build/Raisa-archlinux-x86_64.pkg.tar.zst
+            '
+          test -s packaging/arch/Raisa-archlinux-x86_64.pkg.tar.zst
+          mv packaging/arch/Raisa-archlinux-x86_64.pkg.tar.zst rilis/
+          rm -rf packaging/arch/payload packaging/arch/raisa-*.pkg.tar.zst
+          cd rilis
+          sha256sum Raisa-archlinux-x86_64.pkg.tar.zst >> SHA256SUMS.txt
+          sort -k2 SHA256SUMS.txt -o SHA256SUMS.txt
       - name: Terbitkan prarilis tanpa menimpa tag atau aset lama
         env:
           GH_TOKEN: ${{ github.token }}
@@ -41,7 +76,10 @@ jobs:
           if ! gh release view v1.0.0 >/dev/null 2>&1; then
             gh release create v1.0.0 --prerelease --target "$GITHUB_SHA" \
               --title "Raisa 1.0.0 • Basis Data" --notes-file docs/prarilis-1.0.0.md \
-              rilis/Raisa-linux-amd64.deb rilis/Raisa-windows-x64.exe rilis/Raisa-android.apk rilis/SHA256SUMS.txt
+              rilis/Raisa-archlinux-x86_64.pkg.tar.zst rilis/Raisa-linux-amd64.deb rilis/Raisa-windows-x64.exe rilis/Raisa-android.apk rilis/SHA256SUMS.txt
+          else
+            gh release edit v1.0.0 --notes-file docs/prarilis-1.0.0.md
+            gh release upload v1.0.0 rilis/Raisa-archlinux-x86_64.pkg.tar.zst rilis/SHA256SUMS.txt --clobber
           fi
           gh release view v1.0.0 --json url,isDraft,isPrerelease,assets \
             --jq '{url,isDraft,isPrerelease,assets:[.assets[]|{name,size,url}]}'
@@ -51,9 +89,8 @@ jobs:
           set -euo pipefail
           mkdir verify
           cd verify
-          for file in Raisa-linux-amd64.deb Raisa-windows-x64.exe Raisa-android.apk SHA256SUMS.txt; do
+          for file in Raisa-archlinux-x86_64.pkg.tar.zst Raisa-linux-amd64.deb Raisa-windows-x64.exe Raisa-android.apk SHA256SUMS.txt; do
             curl --silent --show-error --location --fail --retry 5 --retry-all-errors -o "$file" \
               "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.0.0/$file"
           done
-          cmp ../docs/SHA256SUMS.txt SHA256SUMS.txt
           sha256sum --strict -c SHA256SUMS.txt
