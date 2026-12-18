@@ -1,0 +1,121 @@
+name: Uji pemasang
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: ID proses Paket native di main
+        required: true
+        type: string
+  push:
+    branches: [main]
+    paths: ['docs/build-run.txt', '.github/workflows/verify.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: linux, os: ubuntu-24.04 }
+          - { platform: windows, os: windows-latest }
+          - { platform: android, os: ubuntu-24.04 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Periksa asal paket
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD: ${{ inputs.build }}
+        run: |
+          id=${BUILD:-$(tr -d '[:space:]' < docs/build-run.txt)}
+          [[ "$id" =~ ^[0-9]+$ ]]
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id")
+          jq -e --arg repo "$GITHUB_REPOSITORY" '.head_repository.full_name == $repo and .head_branch == "main" and .path == ".github/workflows/packages.yml" and (.event == "push" or .event == "workflow_dispatch")' <<< "$run"
+          echo "BUILD_ID=$id" >> "$GITHUB_ENV"
+          mkdir evidence
+          for attempt in {1..60}; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '.artifacts[].name' | grep -Fx "Raisa-${{ matrix.platform }}"; then exit 0; fi
+            if [[ $(gh run view "$id" --json status --jq '.status') == completed ]]; then exit 1; fi
+            sleep 15
+          done
+          exit 1
+      - uses: actions/download-artifact@v5
+        with:
+          name: Raisa-${{ matrix.platform }}
+          path: packages
+          run-id: ${{ env.BUILD_ID }}
+          github-token: ${{ github.token }}
+      - name: Verifikasi SHA-256
+        shell: bash
+        run: cd packages && sha256sum -c SHA256SUMS.txt
+      - name: Buka aplikasi Debian
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb imagemagick xdotool ./packages/*.deb
+          xvfb-run -a -s "-screen 0 1366x900x24" bash -ec '
+            export WEBKIT_DISABLE_DMABUF_RENDERER=1
+            raisa &
+            app=$!
+            sleep 9
+            kill -0 "$app"
+            xdotool search --onlyvisible --name "Raisa"
+            import -window root evidence/linux.png
+            kill "$app"
+          '
+      - name: Buka aplikasi Windows
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          $dest = Join-Path $env:RUNNER_TEMP "Raisa"
+          $setup = Start-Process ".\packages\Raisa-windows-x64.exe" -ArgumentList "/S", "/D=$dest" -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "Instalasi gagal" }
+          $app = Start-Process "$dest\raisa.exe" -PassThru
+          Start-Sleep -Seconds 10
+          $app.Refresh()
+          if ($app.HasExited -or $app.MainWindowHandle -eq 0) { throw "Jendela aplikasi tidak terbuka" }
+          Write-Output $app.MainWindowTitle
+          Add-Type -AssemblyName System.Windows.Forms
+          Add-Type -AssemblyName System.Drawing
+          $box = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $image = New-Object System.Drawing.Bitmap $box.Width,$box.Height
+          $graphics = [System.Drawing.Graphics]::FromImage($image)
+          $graphics.CopyFromScreen($box.Location, [System.Drawing.Point]::Empty, $box.Size)
+          $image.Save("$pwd\evidence\windows.png", [System.Drawing.Imaging.ImageFormat]::Png)
+          $graphics.Dispose()
+          $image.Dispose()
+          Stop-Process -Id $app.Id
+      - name: Aktifkan KVM
+        if: matrix.platform == 'android'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Pasang APK di emulator
+        if: matrix.platform == 'android'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            adb install packages/Raisa-android.apk
+            adb shell am start -W -n id.raisa.belajar/.MainActivity
+            sleep 10
+            adb shell pidof id.raisa.belajar
+            adb exec-out screencap -p > evidence/android.png
+            adb shell uiautomator dump /sdcard/raisa.xml
+            adb pull /sdcard/raisa.xml evidence/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Bukti-${{ matrix.platform }}
+          path: evidence/
+          if-no-files-found: warn
