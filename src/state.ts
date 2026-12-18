@@ -51,7 +51,7 @@ export function recommend(lessons:readonly Lesson[], id:string, d:Decision, setu
   if (!d.label) return null
   const route = d.label.target
   // Semua jalur membuka petunjuk tugas terlebih dahulu; siswa dapat mulai kuis dari materi.
-  const action = 'read'
+  const action = 'read' as const
   const i = lessons.findIndex(l=>l.id===id)
   const fixed = setup.routes[route]
   const target = fixed ? lessons.find(l=>l.id===fixed) :
