@@ -18,3 +18,4 @@ cadangan-*.json
 model-pribadi*.json
 .DS_Store
 src-tauri/icons/
+screenshots/

@@ -13,3 +13,14 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run check
       - run: npm test
+      - run: npm run build
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Uji interaksi desktop dan ponsel
+        run: node tests/ui.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Tampilan-Raisa
+          path: screenshots/
+          if-no-files-found: warn
