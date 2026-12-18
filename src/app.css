@@ -139,7 +139,7 @@ textarea{resize:vertical}
 dialog{width:min(94%,600px);max-height:90vh;padding:24px;border:1px solid var(--border);border-radius:16px;color:var(--ink);background:var(--surface);box-shadow:0 16px 60px #05070924}
 dialog::backdrop{background:#10131877;backdrop-filter:blur(3px)}
 dialog .actions{justify-content:flex-end;margin-top:20px}
-#toast:not(:empty){position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--solid);color:var(--on);padding:12px 18px;border-radius:10px;z-index:5;max-width:92%;width:max-content}
+#toast:not(:empty){pointer-events:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--solid);color:var(--on);padding:12px 18px;border-radius:10px;z-index:5;max-width:92%;width:max-content}
 .notice:not(:empty){margin-top:15px}
 @media(max-width:1100px){
   :root{--side:202px}aside{padding-inline:10px}nav button{padding-inline:10px;font-size:12px}

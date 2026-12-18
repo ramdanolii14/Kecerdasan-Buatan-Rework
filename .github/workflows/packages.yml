@@ -78,6 +78,7 @@ jobs:
         if: matrix.platform == 'android'
         run: |
           npm run tauri -- android init --ci
+          cp src-tauri/android/MainActivity.kt src-tauri/gen/android/app/src/main/java/id/raisa/belajar/MainActivity.kt
           npm run tauri -- icon assets/raisa.svg
           npm run tauri -- android build --ci --apk --target aarch64 armv7 x86_64
           apk=$(find src-tauri/gen/android/app/build/outputs/apk -name '*release-unsigned.apk' -print -quit)

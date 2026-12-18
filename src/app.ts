@@ -1,3 +1,4 @@
+import { modelForm, applyParameters } from './model-editor.ts'
 import { ensure, freeze, validAnswer } from './quiz.ts'
 import type { Question } from './quiz.ts'
 import { checkConfig, start, submit, initial, validateState } from './state.ts'
@@ -115,7 +116,15 @@ async function handle(action:string,id:string,button:HTMLElement) {
   const editLessons=(items:typeof lessons)=>update({...c,course:{...k,lessons:items}})
   switch(action) {
     case 'nav':attempt=0;tab=0;go(+id);break
-    case 'theme':commit({...state,theme:document.documentElement.dataset.theme==='dark'?'light':'dark'});render(true);break
+    case 'theme':{
+      const theme=document.documentElement.dataset.theme==='dark'?'light':'dark'
+      commit({...state,theme})
+      document.documentElement.dataset.theme=theme
+      button.querySelector('use')?.setAttribute('href',theme==='dark'?'#iSun':'#iMoon')
+      const picker=document.querySelector<HTMLSelectElement>('#theme')
+      if(picker) picker.value=theme
+      break
+    }
     case 'read':commit({...state,current:id});go(1,true);break
     case 'mark':
       if(!state.read.includes(id)) commit({...state,read:[...state.read,id]})
@@ -168,7 +177,12 @@ async function handle(action:string,id:string,button:HTMLElement) {
       if(modelInput().value.trim()) confirmAction('Isi ulang editor?', 'Isi editor saat ini akan diganti dengan contoh sintetis. Model tersimpan belum berubah.', 'Gunakan contoh',()=>{modelInput().value=exampleModel()})
       else modelInput().value=exampleModel()
       break
-    case 'testModel':getModel(modelInput().value);modal(testForm());break
+    case 'parameters':case 'testModel':{
+      ensure(modelInput().value.trim(),'Buka model atau pilih Lihat contoh terlebih dahulu.')
+      const model=getModel(modelInput().value)
+      modal(action==='parameters'?modelForm(model):testForm())
+      break
+    }
     case 'importModel':case 'importCourse':case 'restore':await importData(action);break
     case 'backup':case 'exportCourse':{
       const all=action==='backup'
@@ -199,6 +213,13 @@ document.addEventListener('submit',e=>{
   e.preventDefault()
   const form=e.target as HTMLFormElement
   try {
+    if(form.dataset.form==='parameters') {
+      modelInput().value=applyParameters(getModel(modelInput().value),new FormData(form))
+      modeInput().value='model'
+      dialog.close()
+      note('Parameter diperbarui di editor. Simpan pengaturan untuk mengaktifkannya.')
+      return
+    }
     if(form.dataset.form==='predict') {
       const data=new FormData(form)
       const n=(s:string)=>Number(data.get(s))

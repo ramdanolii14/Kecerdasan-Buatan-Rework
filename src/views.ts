@@ -1,6 +1,5 @@
 import type { State, Attempt } from './state.ts'
 import { validAnswer, round } from './quiz.ts'
-import type { Lesson } from './course.ts'
 import { modeName } from './model.ts'
 
 export const esc = (v:unknown) => String(v ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;')
@@ -46,7 +45,7 @@ export function list(s:State,quiz=false) {
       ${icon(done?'CircleCheck':'ChevronRight',19)}</button>`
   }).join('')}</section>`
 }
-function stats(s:State) {
+function stats(s:State,link=true) {
   const total=s.config.course.lessons.length, done=s.config.course.lessons.filter(l=>completed(s,l.id)).length
   const pc=Math.round(100*done/total)
   const avg=s.history.length?fmt(s.history.reduce((sum,a)=>sum+a.result.score,0)/s.history.length):'Belum ada'
@@ -56,7 +55,7 @@ function stats(s:State) {
     <b>${done} dari ${total} modul tuntas</b>
     <div class="between"><span>Evaluasi</span><strong>${s.history.length} kali</strong></div>
     <div class="between"><span>Rata-rata nilai</span><strong>${avg}</strong></div>
-    ${btn('nav','Lihat progres','ArrowRight','flip soft','4')}</section>`
+    ${link?btn('nav','Lihat progres','ArrowRight','flip soft','4'):''}</section>`
 }
 
 export function home(s:State) {
@@ -143,7 +142,7 @@ export function results(s:State,n:number) {
 
 export function progress(s:State) {
   return `<h1>Progres belajar</h1><p>Modul tuntas setelah kamu mencapai batas nilai pada evaluasi.</p>
-    <div class="homegrid"><div>${list(s)}</div>${stats(s).replace(/<button[^>]+data-act="nav"[\s\S]+?<\/button>/,'')}</div>
+    <div class="homegrid"><div>${list(s)}</div>${stats(s,false)}</div>
     <h2>Riwayat evaluasi</h2><section class="panel modules">${s.history.map((a,n)=>`<button class="module" data-act="result" data-id="${n}">
       <span class="grow"><strong>${esc(a.title)}</strong><small>${dateText(a)} · ${esc(a.decision.label?.title||'Tanpa prediksi')}</small></span>
       <strong>${fmt(a.result.score)}</strong>${icon('ChevronRight')}</button>`).join('')||'<p class="pad">Belum ada evaluasi yang dikirim.</p>'}</section>`

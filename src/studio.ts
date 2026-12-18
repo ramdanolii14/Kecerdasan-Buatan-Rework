@@ -60,7 +60,7 @@ function modelPanel(c:Config) {
     <label>Sumber rekomendasi<select name="mode">${opt('rules','Aturan nilai tanpa AI',s.mode)}${opt('demo','Demo sintetis dari Raisa',s.mode)}${opt('model','Model impor',s.mode)}</select></label>
     <small>Demo memakai pohon keputusan dari data sintetis untuk uji teknis. Model Tugas 4 belum disertakan.</small>
     <h3>Model JSON lokal</h3><p>Impor pohon keputusan atau model linear dalam format raisa-1. Petakan setiap label ke jalur penguatan, latihan, atau lanjutan. Isi nama fitur dan parameter sesuai pelatihan.</p>
-    <div class="actions">${btn('importModel','Buka model','Upload')}${btn('template','Lihat contoh','FileJson')}${btn('testModel','Uji prediksi','Play')}</div>
+    <div class="actions">${btn('importModel','Buka model','Upload')}${btn('template','Lihat contoh','FileJson')}${btn('parameters','Atur parameter','SlidersHorizontal')}${btn('testModel','Uji prediksi','Play')}</div>
     <label>Definisi model impor<textarea name="custom" rows="6" class="code" maxlength="300000" spellcheck="false">${s.custom?esc(JSON.stringify(s.custom,null,2)):''}</textarea></label>
     <small>Contoh mengisi editor dengan model sintetis. Kosongkan editor dan pilih aturan nilai untuk melepas model impor.</small>
     <h3>Tujuan untuk setiap jalur</h3>
