@@ -37,8 +37,11 @@ jobs:
         run: |
           set -euo pipefail
           dpkg-deb --extract rilis/Raisa-linux-amd64.deb "$RUNNER_TEMP/raisa-root"
+          mkdir -p "$RUNNER_TEMP/raisa-arch-build" "$RUNNER_TEMP/raisa-arch-output"
+          cp packaging/arch/PKGBUILD "$RUNNER_TEMP/raisa-arch-build/"
           docker run --rm \
-            -v "$GITHUB_WORKSPACE/packaging/arch:/build" \
+            -v "$RUNNER_TEMP/raisa-arch-build:/build" \
+            -v "$RUNNER_TEMP/raisa-arch-output:/output" \
             -v "$RUNNER_TEMP/raisa-root:/payload:ro" \
             archlinux:base-devel bash -euc '
               pacman -Syu --needed --noconfirm sudo
@@ -60,11 +63,10 @@ jobs:
               ! grep -q "not found" /tmp/raisa-ldd.txt
               ldd /usr/lib/Raisa/gstreamer-1.0/libgsttauriasset.so | tee /tmp/raisa-plugin-ldd.txt
               ! grep -q "not found" /tmp/raisa-plugin-ldd.txt
-              install -m644 "$package" /build/Raisa-archlinux-x86_64.pkg.tar.zst
+              install -m644 "$package" /output/Raisa-archlinux-x86_64.pkg.tar.zst
             '
-          test -s packaging/arch/Raisa-archlinux-x86_64.pkg.tar.zst
-          mv packaging/arch/Raisa-archlinux-x86_64.pkg.tar.zst rilis/
-          rm -rf packaging/arch/payload packaging/arch/raisa-*.pkg.tar.zst
+          test -s "$RUNNER_TEMP/raisa-arch-output/Raisa-archlinux-x86_64.pkg.tar.zst"
+          mv "$RUNNER_TEMP/raisa-arch-output/Raisa-archlinux-x86_64.pkg.tar.zst" rilis/
           cd rilis
           sha256sum Raisa-archlinux-x86_64.pkg.tar.zst >> SHA256SUMS.txt
           sort -k2 SHA256SUMS.txt -o SHA256SUMS.txt
