@@ -22,6 +22,7 @@ Skenario interaksi membuka beranda, membaca modul pertama, menandai materi, mena
 
 - [Hasil pembuatan paket dan pemeriksaan tanda tangan](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/actions/runs/50233794146)
 - [Uji ketiga pemasang dan navigasi Android](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/actions/runs/50235414486)
+- [Build, instalasi pacman, pemeriksaan dependensi Arch, dan verifikasi unduhan publik](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/actions/runs/50239493557)
 
 Tes instalasi memeriksa SHA-256 setiap berkas sebelum pemasangan. Screenshot menampilkan beranda awal dengan progres kosong. Hasil pengujian paket terbatas pada sistem berikut.
 
@@ -30,6 +31,7 @@ Tes instalasi memeriksa SHA-256 setiap berkas sebelum pemasangan. Screenshot men
 | Ubuntu 24.04 x64 | Pasang DEB, jalankan Raisa pada desktop virtual dan periksa jendela utama. |
 | Windows Server 2025 x64 di GitHub Actions | Pasang EXE, periksa proses dan tampilan isi beranda pada jendela aplikasi. |
 | Emulator Android 15 API 35 x86-64 | Pasang dan jalankan APK, periksa bilah navigasi tiga tombol dan buka menu bawah. |
+| Arch Linux x86_64 resmi di container | Bangun PKGBUILD, pasang paket dengan pacman, periksa kelengkapan berkas, dan pastikan biner serta plugin GStreamer tidak memiliki pustaka yang hilang. |
 
 **Perbaikan selama pengujian.** Versi awal menempatkan menu bawah di belakang tombol Android. Paket ini memakai batas tampilan native untuk tombol sistem dan papan ketik. Pada beberapa komputer uji, jendela muncul sebelum WebView menampilkan materi. Tes Windows kini menunggu area isi beranda. Tes Android menunggu penanda tab aktif sebelum mengetuk menu berikutnya sehingga waktu mulai emulator tidak disamakan dengan waktu siap aplikasi.
 
@@ -40,6 +42,8 @@ Tes instalasi memeriksa SHA-256 setiap berkas sebelum pemasangan. Screenshot men
 - Belum ada tanggapan pengguna nyata. Lakukan [uji kemudahan penggunaan](USABILITY.md) dengan minimal 10 responden sebelum menyusun kesimpulan proyek.
 
 ## SHA-256 berkas pemasang
+
+Checksum semua pemasang di prarilis—termasuk paket Arch—tersedia di aset `SHA256SUMS.txt`. Berikut tiga checksum dari build native awal:
 
 ```text
 555fd3814ba53afe3359f83bffd0c00362f6a1ed8f4375c984fc4c0bf5658425  Raisa-windows-x64.exe
