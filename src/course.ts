@@ -13,60 +13,64 @@ function question(id:string, kind:Question['kind'], prompt:string, options:strin
   return {id,kind,prompt,options,keys,explanation,weight:1,tolerance:0,exact:false}
 }
 
+const source1='Danu Winardi dan Dayu Destamy Ariefin · Modul Ajar Platform Komputasi Awan, Fase F, Kelas XI/Semester III, “Membangun Web Server” (24 JP); Topik 1; Asesmen 1.'
+const source2='Danu Winardi dan Dayu Destamy Ariefin · Modul Ajar Platform Komputasi Awan, Fase F, Kelas XI/Semester III, “Membangun Web Server” (24 JP); Topik 2; Asesmen 2.'
+
 export const course:Course = freeze({
-  topic:'Basis Data', level:'', school:'', curriculum:'',
-  description:'Pelajari cara menyusun tabel, menghubungkan data, dan menulis kueri SQL melalui contoh perpustakaan sekolah di Gorontalo.',
+  topic:'Web Server', level:'Fase F · Kelas XI · Semester III', school:'', curriculum:'Platform Komputasi Awan · Tujuan C.3',
+  description:'Jawab asesmen awal tentang prasyarat Web Server. Hasil model memilih paket belajar yang dikerjakan berikutnya: penguatan konsep, praktik Apache, atau tantangan multi-domain.',
   lessons:[
     {
-      id:'table', title:'Mengenal basis data', goal:'Membedakan tabel, baris, dan kolom pada katalog perpustakaan.',
-      body:'Bayangkan perpustakaan sekolah di Gorontalo ingin mencatat koleksi bukunya. Bagaimana cara mencari judul tanpa membuka setiap buku?\n\nBasis data menyimpan kumpulan data secara teratur. Dalam basis data relasional, data dikelompokkan ke dalam tabel. Satu baris mewakili satu catatan. Kolom menjelaskan sifat catatan dan memiliki tipe data tertentu.\n\nPada tabel buku di bawah, setiap baris berisi satu judul beserta kode dan jumlah eksemplar. Kolom stok memakai bilangan bulat agar jumlahnya dapat dijumlahkan. Kode B01 disimpan sebagai teks karena mengandung huruf.',
-      example:'kode  | judul           | stok\nB01   | Pesisir Tomini  |  3\nB02   | Cerita Danau    |  1\nB03   | Jejak Hutan     |  0',
-      summary:'Tabel mengelompokkan catatan sejenis. Baca mendatar untuk satu catatan dan menurun untuk satu sifat. Judul buku dan data perpustakaan di sini adalah contoh rekaan.',
-      source:'PostgreSQL Global Development Group · Concepts\nhttps://www.postgresql.org/docs/current/tutorial-concepts.html',
+      id:'diagnostik', title:'Asesmen awal Web Server', goal:'Mengenali prasyarat instalasi paket, penyuntingan berkas, akses web dari klien, dan Apache.',
+      body:'Jawab empat pertanyaan awal ini tanpa membuka materi. Asesmen ini mengikuti pertanyaan prasyarat pada perangkat ajar dan dipakai untuk memilih langkah belajar berikutnya.\n\nSetelah jawaban dikirim, aplikasi menghitung ringkasan jawaban dan menjalankan mode rekomendasi yang dipilih pengajar. Mode aturan tidak menggunakan AI; mode demo memakai data sintetis; prediksi Tugas 4 hanya berjalan setelah model aslinya diimpor.',
+      example:'1. Perintah untuk memasang paket server.\n2. Perintah/alat untuk menyunting berkas konfigurasi.\n3. Cara menguji halaman dari PC klien.\n4. Paket Apache yang digunakan sebagai layanan web.',
+      summary:'Jawab semua pertanyaan. Hasil rekomendasi membuka salah satu paket materi dan tugas yang tersedia.',
+      source:source1,
       questions:[
-        question('t1','single','Apa yang diwakili satu baris dalam tabel buku pada contoh?',['Nama semua kolom','Satu catatan buku','Jumlah seluruh anggota','Nama basis data'],['Satu catatan buku'],'Setiap baris menyatukan kode, judul, dan stok untuk satu catatan buku.'),
-        question('t2','multi','Pilih semua nama kolom pada tabel buku dalam contoh.',['judul','B01','stok','kode'],['judul','stok','kode'],'B01 adalah nilai dalam kolom kode. Tiga nama kolom terletak di bagian kepala tabel.'),
-        question('t3','number','Tabel buku berisi tiga catatan. Jika dua judul baru dicatat sebagai dua baris baru, berapa baris data sekarang?',[],['5'],'Tiga baris awal ditambah dua baris baru. Kepala tabel tidak dihitung.'),
-        question('t4','text','Apa nama kolom yang mencatat jumlah eksemplar dalam contoh?',[],['stok'],'Kolom stok berisi jumlah buku dalam bilangan bulat.')
+        question('d1','single','Perintah Debian mana yang memasang paket layanan Apache2?',['apt install apache2','nano apache2','ping apache2','systemctl install apache2'],['apt install apache2'],'Perangkat ajar menggunakan apt-get install apache2; apt install apache2 merupakan bentuk ringkas yang juga ditampilkan di jobsheet.'),
+        question('d2','text','Apa nama penyunting teks yang digunakan pada contoh perintah untuk mengubah berkas konfigurasi?',[],['nano'],'Jobsheet memakai nano untuk membuka berkas konfigurasi.'),
+        question('d3','single','Bagaimana klien menguji halaman web setelah server aktif?',['Membuka peramban dan memasukkan alamat IP server','Menjalankan apt install dari browser','Mengubah nama berkas di PC klien','Mematikan antarmuka jaringan'],['Membuka peramban dan memasukkan alamat IP server'],'Perangkat ajar meminta peserta didik mengakses alamat server melalui peramban di PC klien.'),
+        question('d4','single','Paket mana yang menjadi engine web server pada praktik pertama?',['apache2','phpMyAdmin','MySQL Server','w3m'],['apache2'],'Apache2 menjadi layanan/engine web server dalam praktik pertama.')
       ]
     },
     {
-      id:'keys', title:'Kunci dan relasi tabel', goal:'Memilih kunci utama serta menelusuri hubungan antara buku dan peminjaman.',
-      body:'Dua buku bisa memiliki judul yang sama. Agar tidak tertukar, berikan kode berbeda untuk setiap catatan. Primary key atau kunci utama mengidentifikasi satu baris secara unik dan tidak boleh kosong (NULL).\n\nTabel pinjam mencatat transaksi. Kolom kode_buku menjadi foreign key atau kunci asing yang merujuk ke buku.kode. Nilai yang terisi harus punya pasangan di tabel buku. Dengan demikian judul dapat disimpan di satu tempat.\n\nBuku B01 bisa muncul pada banyak transaksi. Hubungan satu buku ke banyak transaksi ini disebut satu ke banyak.',
-      example:'buku                         pinjam\nkode   judul                 id    kode_buku\nB01    Pesisir Tomini        11    B01\nB02    Cerita Danau          12    B01\n                             13    B02',
-      summary:'Gunakan kode unik sebagai kunci utama dan rujuk kode itu dengan kunci asing. Pengulangan kode_buku dalam tabel pinjam diperbolehkan.',
-      source:'PostgreSQL Global Development Group · Constraints\nhttps://www.postgresql.org/docs/current/ddl-constraints.html',
+      id:'konsep-web', title:'Penguatan konsep web server', goal:'Menjelaskan pengertian, fungsi, dan alur permintaan web dari klien ke server.',
+      body:'Web server adalah perangkat lunak layanan yang menerima permintaan halaman dari klien dan mengirimkan respons web. Apache2 adalah salah satu layanan web server yang digunakan pada perangkat ajar.\n\nDalam praktik, peramban pada PC klien meminta halaman melalui jaringan. Server menerima permintaan pada alamat dan port yang dikonfigurasi, mengambil berkas dari DocumentRoot, lalu mengirimkan respons kembali. Jika alamat, layanan, jalur berkas, atau izin akses keliru, halaman mungkin tidak tampil.\n\nMulai dari penguatan ini jika konsep atau prasyarat instalasi masih perlu ditinjau. Sesudah membaca, kerjakan evaluasi modul untuk memeriksa pemahaman sebelum praktik.',
+      example:'Klien / peramban  →  permintaan halaman  →  Apache2\nKlien / peramban  ←  respons halaman    ←  berkas di DocumentRoot',
+      summary:'Web server melayani permintaan klien. Apache2 menerima permintaan, memilih situs dan berkas yang sesuai, lalu mengirim respons.',
+      source:source1+' Materi pengertian, fungsi, dan cara kerja merujuk referensi yang dicantumkan dalam perangkat ajar.',
       questions:[
-        question('k1','single','Kolom mana paling sesuai sebagai kunci utama buku jika kode selalu unik dan wajib ada?',['judul','stok','kode'],['kode'],'Judul dan stok bisa berulang, kode bersifat unik dan wajib diisi.'),
-        question('k2','text','Apa istilah untuk kunci yang merujuk ke kunci tabel lain?',[],['foreign key','kunci asing','kunci tamu'],'Foreign key menjaga hubungan antarcatatan.'),
-        question('k3','multi','Pilih semua syarat kunci utama satu kolom.',['Unik','Harus berupa angka','Tidak boleh NULL','Selalu bernama id'],['Unik','Tidak boleh NULL'],'Kunci utama wajib unik dan tidak menerima NULL. Tipe dan namanya bisa berbeda.'),
-        question('k4','number','Kolom kode_buku berisi B01, B01, B02. Berapa transaksi yang merujuk B01?',[],['2'],'Dua transaksi berbeda memuat kode B01.')
+        question('c1','single','Apa peran utama web server dalam praktik ini?',['Menerima permintaan halaman dan mengirim respons ke klien','Menyunting semua berkas pada PC klien','Menggantikan fungsi peramban','Menyimpan jawaban kuis siswa'],['Menerima permintaan halaman dan mengirim respons ke klien'],'Web server menangani permintaan halaman dari klien.'),
+        question('c2','single','Komponen mana yang mengirim permintaan halaman ke server?',['Peramban pada PC klien','DocumentRoot','File konfigurasi VirtualHost','Paket Apache2'],['Peramban pada PC klien'],'Klien menggunakan peramban untuk membuka halaman web.'),
+        question('c3','text','Apa istilah untuk direktori yang menjadi lokasi berkas situs yang dilayani Apache?',[],['DocumentRoot'],'DocumentRoot menunjuk lokasi penyimpanan berkas website.')
       ]
     },
     {
-      id:'select', title:'Menyaring data dengan SQL', goal:'Membaca SELECT, FROM, WHERE, dan ORDER BY untuk mencari buku yang tersedia.',
-      body:'SQL adalah bahasa untuk bekerja dengan basis data relasional. Untuk melihat judul yang tersedia, tentukan dulu kolom yang ingin ditampilkan setelah SELECT dan tabel sumber setelah FROM.\n\nWHERE memilih baris yang memenuhi syarat. Kondisi stok > 0 mengecualikan buku tanpa stok. ORDER BY stok DESC mengurutkan dari stok terbesar ke terkecil. ASC membalik urutannya. Tanpa ORDER BY, urutan hasil tidak dijamin.\n\nMisalkan stok B01, B02, dan B03 berturut-turut 3, 1, dan 0. Kueri berikut menampilkan judul dan stok B01 kemudian B02.',
-      example:'SELECT judul, stok\nFROM buku\nWHERE stok > 0\nORDER BY stok DESC;',
-      summary:'SELECT memilih kolom, FROM menentukan tabel, WHERE menyaring baris, dan ORDER BY mengurutkan hasil.',
-      source:'PostgreSQL Global Development Group · Querying a Table\nhttps://www.postgresql.org/docs/current/tutorial-select.html',
+      id:'praktik-apache', title:'Tugas praktik: satu web server Apache', goal:'Membangun, mengonfigurasi, dan menguji satu situs Apache pada Debian sesuai jobsheet.',
+      body:'Paket praktik ini mengikuti Pertemuan 1. Kerjakan pada mesin virtual Debian dan jaringan server-klien yang disiapkan guru; jangan mengubah server produksi atau jaringan sekolah tanpa izin.\n\nLangkah belajar: pastikan server dan klien terhubung; catat alamat IP server; pasang Apache2; siapkan halaman index.html; pilih DocumentRoot; atur VirtualHost pada port yang sesuai; mulai ulang layanan setelah perubahan; lalu uji dari server dan peramban klien. Jika halaman gagal, periksa koneksi, alamat IP, status layanan, jalur berkas dan konfigurasi.\n\nPerangkat ajar menunjukkan contoh root `/var/www/html`, root latihan `/home/web`, dan port 80. Batasi izin akses pada direktori situs yang diperlukan. Jangan membuka semua direktori server secara global. Validasi perubahan konfigurasi sebelum menerapkannya.',
+      example:'Ceklis praktik Pertemuan 1 (diobservasi guru):\n- Menjelaskan pengertian, fungsi, dan cara kerja web server.\n- Mengonfigurasi IP server.\n- Memasang paket web server.\n- Mengatur DocumentRoot dan port layanan.\n- Membuka halaman dari PC klien.',
+      summary:'Bangun satu situs, arahkan VirtualHost ke DocumentRoot yang tepat, kemudian pastikan layanan dapat diakses dari klien.',
+      source:source1+' Rincian ceklis diringkas dari Asesmen 1. Penilaian unjuk kerja memerlukan observasi guru.',
       questions:[
-        question('s1','text','Klausa SQL apa yang menyaring baris berdasarkan kondisi?',[],['WHERE'],'WHERE membatasi baris sebelum hasil ditampilkan.'),
-        question('s2','single','Kueri mana yang hanya menampilkan judul buku yang masih tersedia?',['SELECT stok FROM buku;','SELECT judul FROM buku WHERE stok > 0;','SELECT judul FROM buku WHERE stok = 0;'],['SELECT judul FROM buku WHERE stok > 0;'],'Kolom keluaran adalah judul dan stok harus positif.'),
-        question('s3','number','Stok empat buku adalah 0, 2, 1, dan 4. Berapa baris memenuhi WHERE stok > 1?',[],['2'],'Hanya stok 2 dan 4 lebih besar dari 1.'),
-        question('s4','single','Bagaimana menampilkan stok terbesar lebih dahulu?',['ORDER BY stok ASC','ORDER BY stok DESC','WHERE stok = 1'],['ORDER BY stok DESC'],'DESC berarti urutan menurun.')
+        question('a1','single','Apa fungsi DocumentRoot pada konfigurasi situs?',['Menentukan lokasi berkas website','Menentukan alamat PC klien','Menginstal Apache2','Mengubah nama peramban'],['Menentukan lokasi berkas website'],'DocumentRoot menunjukkan lokasi penyimpanan halaman web.'),
+        question('a2','single','Direktori default halaman web Apache yang dicontohkan pada jobsheet adalah …',['/var/www/html','/etc/apt','/home/client','/usr/bin/browser'],['/var/www/html'],'Jobsheet menyebut /var/www/html sebagai lokasi halaman web default.'),
+        question('a3','single','Apa yang ditunjukkan oleh VirtualHost *:80 pada contoh?',['Situs menerima permintaan pada port 80','DocumentRoot berada di port 80','Klien memiliki 80 alamat IP','Apache menjalankan 80 proses'],['Situs menerima permintaan pada port 80'],'Bagian *:80 menunjukkan alamat/port VirtualHost pada contoh.'),
+        question('a4','single','Tes dari sisi klien yang sesuai setelah layanan aktif adalah …',['Buka peramban dan akses alamat IP server','Hapus DocumentRoot','Matikan layanan Apache2','Ubah semua izin sistem menjadi terbuka'],['Buka peramban dan akses alamat IP server'],'Uji akses halaman dari peramban pada PC klien.')
       ]
     },
     {
-      id:'join', title:'Menggabungkan tabel dengan JOIN', goal:'Mencocokkan transaksi dengan judul buku menggunakan INNER JOIN dan LEFT JOIN.',
-      body:'Petugas ingin menampilkan judul untuk setiap peminjaman. Judul disimpan di buku dan nomor transaksi di pinjam. INNER JOIN memasangkan baris kedua tabel jika syarat setelah ON terpenuhi.\n\nDi bawah ini b adalah nama pendek tabel buku dan p untuk pinjam. Jika B01 dipinjam dua kali, judulnya muncul dua kali bersama nomor transaksi yang berbeda. Buku tanpa transaksi tidak muncul.\n\nAgar buku yang belum pernah dipinjam ikut terlihat, gunakan buku sebagai tabel kiri dan ganti INNER JOIN dengan LEFT JOIN. Kolom transaksi yang tidak memiliki pasangan berisi NULL.',
-      example:'SELECT b.judul, p.id\nFROM buku b\nINNER JOIN pinjam p\n  ON b.kode = p.kode_buku;',
-      summary:'INNER JOIN menampilkan pasangan yang cocok. LEFT JOIN juga mempertahankan baris kiri yang tidak mendapat pasangan.',
-      source:'PostgreSQL Global Development Group · Joins Between Tables\nhttps://www.postgresql.org/docs/current/tutorial-join.html',
+      id:'multi-domain', title:'Tantangan: multi-domain dan subdomain', goal:'Mengonfigurasi beberapa situs pada satu server menggunakan IP alias dan VirtualHost tanpa DNS server.',
+      body:'Paket tantangan ini mengikuti Pertemuan 2. Satu server dapat melayani beberapa website. Perangkat ajar menggunakan IP alias/secondary IP sebagai alternatif ketika DNS server belum dikonfigurasi, lalu mengarahkan tiap situs ke DocumentRoot yang sesuai.\n\nBuat direktori terpisah untuk setiap website dan subwebsite. Atur alamat IP alias pada antarmuka yang dipakai di mesin virtual, siapkan konfigurasi VirtualHost, tentukan ServerName dan DocumentRoot setiap situs, lalu aktifkan konfigurasi yang dibutuhkan. Uji setiap website dan subdomain dari klien; pastikan halaman yang tampil berasal dari direktori yang benar.\n\nAlamat IP pada contoh/jobsheet berbeda antarbagian. Ikuti skema IP yang ditetapkan guru untuk kegiatanmu; jangan menganggap alamat contoh sebagai konfigurasi jaringan sekolah. Tantangan pengayaan pada perangkat ajar adalah menganalisis konfigurasi multi-domain atau membandingkan layanan Apache dengan Nginx.',
+      example:'Ceklis praktik Pertemuan 2 (diobservasi guru):\n- Mengonfigurasi IP alias.\n- Memasang paket yang dibutuhkan.\n- Mengatur VirtualHost dan DocumentRoot setiap situs.\n- Membuat index.html untuk setiap website.\n- Menguji website pertama, website lain, dan subdomain dari klien.',
+      summary:'IP alias membedakan alamat situs pada satu server; VirtualHost mengarahkan permintaan ke situs dan DocumentRoot yang tepat. Uji setiap alamat dan halaman.',
+      source:source2+' Rincian ceklis diringkas dari Asesmen 2. Penilaian unjuk kerja memerlukan observasi guru.',
       questions:[
-        question('j1','single','Kolom apa yang seharusnya dicocokkan dalam contoh?',['b.stok = p.id','b.kode = p.kode_buku','b.judul = p.id'],['b.kode = p.kode_buku'],'Kode buku menjadi penghubung dua tabel.'),
-        question('j2','number','B01 punya dua transaksi dan B02 tidak punya transaksi. Berapa baris hasil INNER JOIN untuk kedua buku ini?',[],['2'],'Hanya dua pasangan B01 yang cocok.'),
-        question('j3','text','Jika tabel buku berada di kiri, jenis JOIN apa yang juga menyertakan buku tanpa transaksi?',[],['LEFT JOIN','LEFT OUTER JOIN'],'LEFT JOIN mempertahankan semua baris pada tabel kiri.'),
-        question('j4','single','Apa isi p.id untuk buku yang tidak memiliki pasangan setelah LEFT JOIN?',['0','NULL','Kode buku'],['NULL'],'Kolom dari sisi yang tidak memiliki pasangan akan bernilai NULL.')
+        question('m1','single','Apa fungsi IP alias/secondary IP pada jobsheet multi-domain tanpa DNS?',['Memberi alamat tambahan pada server untuk mengakses beberapa situs','Mengganti file index.html','Mengubah peramban klien menjadi server','Menyimpan kunci jawaban kuis'],['Memberi alamat tambahan pada server untuk mengakses beberapa situs'],'Jobsheet menggunakan IP alias sebagai alternatif untuk mengakses tiap situs pada satu server tanpa DNS.'),
+        question('m2','single','Bagian konfigurasi mana yang menunjuk folder berkas suatu website?',['DocumentRoot','ServerName','Alamat klien','Nama paket'],['DocumentRoot'],'DocumentRoot mengarahkan situs ke direktori website.'),
+        question('m3','single','Apa tujuan menyiapkan direktori terpisah untuk tiap website?',['Memisahkan berkas halaman yang dilayani tiap situs','Membuat semua situs memakai halaman yang sama','Menghapus kebutuhan pengujian','Mengubah alamat IP klien'],['Memisahkan berkas halaman yang dilayani tiap situs'],'Setiap website pada jobsheet memiliki direktori halaman masing-masing.'),
+        question('m4','single','Jika DNS belum dikonfigurasi, pendekatan alamat yang digunakan pada jobsheet adalah …',['Alamat IP alias pada server','Nama domain publik otomatis','Alamat email administrator','Port acak di PC klien'],['Alamat IP alias pada server'],'Perangkat ajar menyebut IP alias/secondary IP sebagai pendekatan tanpa DNS.'),
+        question('m5','single','Apa yang perlu diuji setelah beberapa VirtualHost disiapkan?',['Setiap website dan subdomain dari sisi klien','Hanya halaman default dari server','Hanya status kuis','Nama folder tanpa membuka halaman'],['Setiap website dan subdomain dari sisi klien'],'Asesmen proses meminta pengujian akses halaman web 1, halaman lain, dan subdomain.'),
+        question('m6','text','Apa nama direktif konfigurasi Apache yang menentukan lokasi berkas situs?',[],['DocumentRoot'],'DocumentRoot menentukan lokasi berkas website.')
       ]
     }
   ]
