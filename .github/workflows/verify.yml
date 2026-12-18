@@ -120,6 +120,13 @@ jobs:
             adb exec-out screencap -p > evidence/android.png
             adb shell uiautomator dump /sdcard/raisa.xml
             adb pull /sdcard/raisa.xml evidence/
+            adb shell input tap 990 2188
+            sleep 2
+            adb exec-out screencap -p > evidence/android-pengaturan.png
+            adb shell input tap 270 2188
+            sleep 2
+            adb exec-out screencap -p > evidence/android-materi.png
+            adb shell pidof id.raisa.belajar
       - uses: actions/upload-artifact@v4
         if: always()
         with:

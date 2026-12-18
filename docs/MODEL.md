@@ -11,7 +11,7 @@ Pilih **Pengaturan → Model** saat tidak ada kuis aktif. Aplikasi mempunyai tig
 ## Langkah pengajar
 
 1. Siapkan metadata pelatihan asli, arti label dan pasangan contoh masukan serta prediksi rujukan. Pilih **Buka model** atau tempel JSON di editor. **Lihat contoh** mengisi editor dengan pohon sintetis.
-2. Gunakan **Uji prediksi** untuk membandingkan vektor dan label dengan keluaran Python. Uji juga kasus di batas keputusan. Percobaan ini tidak masuk ke progres.
+2. Gunakan **Atur parameter** untuk mengubah sumber fitur, pusat, skala, judul dan jalur setiap label. Untuk pohon kecil, tersedia kolom ambang cabang. Model linear dapat diubah melalui kolom bobot dan bias. Tekan **Terapkan ke editor**. Gunakan **Uji prediksi** untuk membandingkan vektor dan label dengan keluaran Python. Uji juga kasus di batas keputusan. Percobaan ini tidak masuk ke progres.
 3. Pilih **Model impor**, atur tujuan setiap jalur, kemudian **Simpan pengaturan model**. Perubahan berlaku untuk evaluasi baru. Jika suatu berkas ditolak, konfigurasi tersimpan sebelumnya tetap utuh.
 4. Selesaikan kuis. Bandingkan nilai, label mentah, urutan fitur, dan modul yang dibuka dari rekomendasi. Jika prediksi gagal, nilai tetap tersimpan dan tidak ada pengalihan diam-diam ke mode lain.
 5. Untuk melepas model impor, kosongkan editor, pilih **Aturan nilai** dan simpan. Sebelum membagikan paket kelas, pastikan model di dalamnya memang boleh dibagikan.
