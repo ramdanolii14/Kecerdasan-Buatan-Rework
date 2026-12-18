@@ -1,0 +1,21 @@
+[package]
+name = "raisa"
+version = "1.0.0"
+edition = "2021"
+description = "Ruang Belajar Adaptif"
+authors = ["Raisa Project"]
+
+[lib]
+name = "raisa_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-fs = "2"
+tauri-plugin-dialog = "2"
+
+[profile.release]
+strip = true
