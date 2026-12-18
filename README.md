@@ -6,15 +6,16 @@ Aplikasi pembelajaran **Basis Data** berbahasa Indonesia untuk Linux, Windows, d
 
 ## Pasang dan mulai
 
-Unduh satu pemasang sesuai perangkat dari [prarilis v1.0.0](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/tag/v1.0.0) atau gunakan tautan langsung berikut. [Checksum SHA-256](docs/SHA256SUMS.txt) tersedia untuk memeriksa unduhan.
+Unduh satu pemasang sesuai perangkat dari [prarilis v1.0.0](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/tag/v1.0.0) atau gunakan tautan langsung berikut. Aset `SHA256SUMS.txt` pada halaman prarilis mencakup semua pemasang.
 
 | Sistem | Unduhan | Cara menjalankan |
 | --- | --- | --- |
+| Arch Linux x86_64 | [Raisa-archlinux-x86_64.pkg.tar.zst](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/Raisa-archlinux-x86_64.pkg.tar.zst) | Dari folder unduhan, jalankan `sudo pacman -U ./Raisa-archlinux-x86_64.pkg.tar.zst`. Pacman memasang dependensi resmi yang diperlukan. |
 | Debian atau Ubuntu x64 | [Raisa-linux-amd64.deb](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/Raisa-linux-amd64.deb) | Dari folder unduhan, jalankan `sudo apt install ./Raisa-linux-amd64.deb` lalu buka Raisa. Paket memerlukan GTK 3 dan WebKitGTK 4.1. |
 | Windows 10 atau 11 x64 | [Raisa-windows-x64.exe](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/Raisa-windows-x64.exe) | Buka `Raisa-windows-x64.exe`, pasang untuk pengguna saat ini, lalu buka Raisa dari Start. Pemasang belum memiliki sertifikat penerbit. |
 | Android ARM64, ARMv7 atau x86-64 | [Raisa-android.apk](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/Raisa-android.apk) | Buka `Raisa-android.apk` dari pengelola berkas. Gunakan Android System WebView yang mutakhir. |
 
-Aplikasi bekerja luring. Instalasi awal mungkin memerlukan jaringan untuk dependensi sistem atau WebView2. APK prototipe ditandatangani dengan kunci uji sementara yang berbeda untuk tiap build. Sebelum mengganti APK, **ekspor cadangan lebih dahulu**. Android bisa meminta versi lama dihapus jika tanda tangan berbeda. Untuk distribusi produksi gunakan kunci rilis tetap milik pengembang dan simpan di luar repositori.
+Aplikasi bekerja luring. Instalasi awal mungkin memerlukan jaringan untuk dependensi sistem atau WebView2. Aset `SHA256SUMS.txt` di prarilis memuat checksum semua pemasang, termasuk Arch; berkas [checksum sumber](docs/SHA256SUMS.txt) mencakup tiga pemasang awal. APK prototipe ditandatangani dengan kunci uji sementara yang berbeda untuk tiap build. Sebelum mengganti APK, **ekspor cadangan lebih dahulu**. Android bisa meminta versi lama dihapus jika tanda tangan berbeda. Untuk distribusi produksi gunakan kunci rilis tetap milik pengembang dan simpan di luar repositori.
 
 ### Alur siswa
 
@@ -60,6 +61,7 @@ Rework dari [KecerdasanBuatan-Raisa](https://github.com/ramdanolii14/KecerdasanB
 | `src/quiz.ts`, `src/model.ts`, `src/state.ts` | Validasi, penilaian, inferensi, pemetaan adaptasi dan status |
 | `src/views.ts`, `src/studio.ts`, `src/app.ts`, `src/storage.ts` | Alur siswa, editor, interaksi dan penyimpanan |
 | `src-tauri/` | Host native Rust dan izin dialog berkas |
+| `packaging/arch/` | Resep PKGBUILD dan panduan paket Arch Linux |
 | `assets/` | Ilustrasi basis data serta [lisensi ikon Lucide](assets/LICENSE-Lucide.txt) |
 | `tools/` dan `tests/` | Kompilasi, konversi model, uji unit, kesetaraan dan alur antarmuka |
 
