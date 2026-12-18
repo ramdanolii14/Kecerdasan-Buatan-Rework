@@ -1,6 +1,6 @@
 import type { State } from './state.ts'
 import { validateState, initial } from './state.ts'
-import { ensure } from './quiz.ts'
+import { ensure, freeze } from './quiz.ts'
 
 type Native = {
   dialog:{open:(args:unknown)=>Promise<string|null>,save:(args:unknown)=>Promise<string|null>},
@@ -11,7 +11,18 @@ const key='id.raisa.belajar.v1'
 const max=4_000_000
 export function load() {
   const raw=localStorage.getItem(key)
-  return raw===null?initial:validateState(JSON.parse(raw))
+  if(raw===null) return initial
+  const saved=validateState(JSON.parse(raw))
+  // Replace the former built-in Basis Data class while preserving scores and teacher settings.
+  if(saved.config.course.topic==='Basis Data' && saved.config.course.lessons.some(l=>l.id==='table')) {
+    const migrated=validateState(freeze({...saved,
+      config:{...saved.config,course:initial.config.course,
+        setup:{...saved.config.setup,routes:initial.config.setup.routes}},
+      read:[],draft:null,current:initial.config.course.lessons[0].id}))
+    persist(migrated)
+    return migrated
+  }
+  return saved
 }
 export function persist(state:State) {
   try {
