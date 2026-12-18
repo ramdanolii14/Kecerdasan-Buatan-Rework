@@ -18,8 +18,8 @@ const toggle=(name:string,title:string,on:boolean)=>`<label class="toggle"><inpu
 const save=(title='Simpan perubahan')=>`<button type="submit" class="primary">${icon('Check')}${title}</button>`
 const actions=(title:string)=>`<div class="actions">${btn('cancel','Batal')}${save(title)}</div>`
 const selectLesson=(lessons:readonly Lesson[],id:string)=>`<label>Modul<select id="bankLesson">${lessons.map(l=>opt(l.id,l.title,id)).join('')}</select></label>`
-const titles={remedial:'Penguatan',practice:'Latihan',advanced:'Lanjutan'}
-const defaults={remedial:'Baca ulang modul ini',practice:'Ulangi kuis ini',advanced:'Baca modul berikutnya'}
+const titles={remedial:'Penguatan',practice:'Praktik',advanced:'Tantangan'}
+const defaults={remedial:'Materi penguatan',practice:'Tugas praktik',advanced:'Tantangan lanjutan'}
 
 function editor(c:Config) {
   const {course:k}=c
@@ -56,15 +56,15 @@ function scoring(p:Policy) {
 function modelPanel(c:Config) {
   const {setup:s,course:k}=c, model=modelFor(s)
   return `<form data-form="setup" class="panel pad"><h2>Prediksi dan adaptasi</h2>
-    <p>Aktif saat ini <b>${esc(modeName(s))}</b>. ${model?'Fitur berurutan: '+esc(model.features.map(f=>f.name).join(', '))+'.':'Model AI tidak aktif.'}</p>
+    <p>Alur: murid menjawab asesmen awal, model memprediksi jalur, lalu aplikasi membuka paket tugas yang dipetakan pengajar. Aktif saat ini <b>${esc(modeName(s))}</b>. ${model?'Fitur berurutan: '+esc(model.features.map(f=>f.name).join(', '))+'.':'Model AI tidak aktif.'}</p>
     <label>Sumber rekomendasi<select name="mode">${opt('rules','Aturan nilai tanpa AI',s.mode)}${opt('demo','Demo sintetis dari Raisa',s.mode)}${opt('model','Model impor',s.mode)}</select></label>
-    <small>Demo memakai pohon keputusan dari data sintetis untuk uji teknis. Model Tugas 4 belum disertakan.</small>
+    <small>Mode demo memakai pohon keputusan sintetis untuk memeriksa alur rekomendasi, bukan prediksi kemampuan siswa. Model Tugas 4 belum disertakan; pilih Model impor setelah artefak dan skema fitur tersedia.</small>
     <h3>Model JSON lokal</h3><p>Impor pohon keputusan atau model linear dalam format raisa-1. Petakan setiap label ke jalur penguatan, latihan, atau lanjutan. Isi nama fitur dan parameter sesuai pelatihan.</p>
     <div class="actions">${btn('importModel','Buka model','Upload')}${btn('template','Lihat contoh','FileJson')}${btn('parameters','Atur parameter','SlidersHorizontal')}${btn('testModel','Uji prediksi','Play')}</div>
     <label>Definisi model impor<textarea name="custom" rows="6" class="code" maxlength="300000" spellcheck="false">${s.custom?esc(JSON.stringify(s.custom,null,2)):''}</textarea></label>
     <small>Contoh mengisi editor dengan model sintetis. Kosongkan editor dan pilih aturan nilai untuk melepas model impor.</small>
-    <h3>Tujuan untuk setiap jalur</h3>
-    ${destinations.map(d=>`<label>${titles[d]}<select name="${d}">${opt('',defaults[d],s.routes[d])}${k.lessons.filter(l=>d!=='practice'||l.questions.length).map(l=>opt(l.id,(d==='practice'?'Kuis • ':'Materi • ')+l.title,s.routes[d])).join('')}</select></label>`).join('')}
+    <h3>Paket tugas untuk setiap hasil model</h3>
+    ${destinations.map(d=>`<label>${titles[d]}<select name="${d}">${opt('',defaults[d],s.routes[d])}${k.lessons.filter(l=>d!=='practice'||l.questions.length).map(l=>opt(l.id,(d==='practice'?'Tugas • ':'Materi • ')+l.title,s.routes[d])).join('')}</select></label>`).join('')}
     ${save('Simpan pengaturan model')}</form>`
 }
 function dataPanel(s:State) {
