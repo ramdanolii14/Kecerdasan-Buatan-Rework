@@ -56,7 +56,7 @@ export function recommend(lessons:readonly Lesson[], id:string, d:Decision, setu
   const fixed = setup.routes[route]
   const target = fixed ? lessons.find(l=>l.id===fixed) :
     route === 'advanced' ? lessons[i+1] ?? lessons[i] : lessons[i]
-  if (!target || (action==='quiz' && !target.questions.length)) return null
+  if (!target) return null
   const last = route==='advanced' && !fixed && target.id===id
   const reason = route==='remedial' ? 'Model memilih paket penguatan konsep berdasarkan hasil evaluasi. Baca materi lalu kerjakan evaluasinya.' :
     route==='practice' ? 'Model memilih tugas praktik ini berdasarkan hasil evaluasi. Baca petunjuk, lalu kerjakan kuis pendamping.' :
