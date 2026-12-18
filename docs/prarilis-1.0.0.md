@@ -1,6 +1,6 @@
 ## Ruang Belajar Adaptif
 
-Prarilis untuk mencoba empat modul Basis Data dan 16 soal dengan contoh perpustakaan sekolah di Gorontalo. Pilih pemasang di bagian **Assets**.
+Prarilis untuk mencoba asesmen awal dan paket pembelajaran Web Server Fase F/Kelas XI. Jawaban asesmen diikuti pemilihan jalur penguatan konsep, praktik Apache, atau tantangan multi-domain berdasarkan mode rekomendasi. Pilih pemasang di bagian **Assets**.
 
 | Perangkat | Pemasang |
 | --- | --- |
@@ -13,8 +13,8 @@ Di Arch Linux, jalankan `sudo pacman -U ./Raisa-archlinux-x86_64.pkg.tar.zst`. P
 
 Unduh `SHA256SUMS.txt` dari **Assets** untuk checksum seluruh pemasang.
 
-Materi, tipe jawaban, bank soal, rumus nilai, parameter model, dan tujuan rekomendasi bisa diatur dari **Pengaturan**. Data tersimpan lokal. Gunakan ekspor dan impor untuk memindahkan kelas atau progres.
+Materi, tipe jawaban, bank soal, rumus nilai, parameter model, dan tujuan rekomendasi bisa diatur dari **Pengaturan**. Materi diringkas dari perangkat ajar yang diberikan; ceklis praktik tetap dinilai oleh guru. Data tersimpan lokal. Gunakan ekspor dan impor untuk memindahkan kelas atau progres.
 
-Mode awal menggunakan aturan nilai. Demo sintetis harus diaktifkan sendiri. Artefak model asli Tugas 4 belum disertakan. Model impor memerlukan JSON `raisa-1` dengan skema yang sesuai.
+Mode awal menggunakan aturan nilai tanpa AI. Demo sintetis harus diaktifkan sendiri dan bukan prediksi kemampuan nyata. Artefak model asli Tugas 4 belum disertakan. Model impor memerlukan JSON `raisa-1` dengan fitur dan preprocessing yang cocok dengan model pelatihan.
 
 [Panduan penggunaan](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/blob/v1.0.0/README.md) · [Konversi model](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/blob/v1.0.0/docs/MODEL.md) · [Bukti pengujian](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/blob/v1.0.0/docs/PENGUJIAN.md)
