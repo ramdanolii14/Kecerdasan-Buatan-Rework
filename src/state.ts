@@ -1,3 +1,4 @@
+import { topicDecision } from './topic-tree.ts'
 import { course } from './course.ts'
 import type { Course, Lesson } from './course.ts'
 import { ensure, between, unique, validId, validText, freeze, prepare, grade, checkQuestion, checkPolicy, initialPolicy, validAnswer } from './quiz.ts'
@@ -78,25 +79,8 @@ export function submit(s:State, date:string):State {
   const moduleIds = new Set(c.lessons.map(l=>l.id))
   const previous = s.history.filter(a=>moduleIds.has(a.moduleId)).map(a=>a.result.score)
   const input = features(result.score,result.correct,result.total,previous)
-  let decision = decide(setup,input,policy)
-  if (setup.mode==='rules' && lesson.id==='diagnostik') {
-    const first = result.rows.find(r=>r.q.id==='d1')
-    const second = result.rows.find(r=>r.q.id==='d2')
-    const third = result.rows.find(r=>r.q.id==='d3')
-    const fourth = result.rows.find(r=>r.q.id==='d4')
-    if (first && second && third && fourth) {
-      const ready=[first,second,third].filter(r=>r.credit===1).length===3
-      const route=ready ? fourth.credit===1 ? 'advanced' : 'practice' : 'remedial'
-      const labels={
-        remedial:{value:'remedial',title:'Belum siap · penguatan konsep',target:'remedial'},
-        practice:{value:'practice',title:'Siap · tugas praktik Apache',target:'practice'},
-        advanced:{value:'advanced',title:'Menguasai · tantangan multi-domain',target:'advanced'}
-      } as const
-      decision={name:'Kriteria asesmen awal perangkat ajar',demo:false,label:labels[route],error:'',
-        details:ready ? fourth.credit===1 ? 'Tiga prasyarat dan pertanyaan Apache dijawab benar.' : 'Tiga prasyarat dijawab benar; lanjut ke praktik sesuai rencana.' :
-          'Belum semua tiga prasyarat terjawab benar; mulai dari penguatan konsep.'}
-    }
-  }
+  const diagnostic = setup.mode==='rules' && lesson.id==='diagnostik' ? topicDecision(result) : null
+  const decision = diagnostic ?? decide(setup,input,policy)
   const suggestion = recommend(c.lessons,lesson.id,decision,setup)
   const attempt = {date,title:lesson.title,moduleId:lesson.id,policy,result,decision,suggestion,rules:setup.mode==='rules'}
   return freeze({...s,current:lesson.id,history:[attempt,...s.history],draft:null})

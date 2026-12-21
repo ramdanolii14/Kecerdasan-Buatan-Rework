@@ -126,9 +126,9 @@ export function results(s:State,n:number) {
     <strong>${r.passed?'Tuntas':'Perlu penguatan'}</strong><p>${r.correct} dari ${r.total} benar penuh · Batas ${fmt(p.pass)}</p>
     <details><summary>Perhitungan nilai</summary><p>${fmt(r.points)} ÷ ${fmt(r.max)} × 100, minimal 0. Pembulatan ${p.decimals} desimal.</p>
     <p>Bobot ${p.method==='equal'?'sama':'per soal'} · Penalti ${p.penalty}% · Parsial ${p.partial?'aktif':'nonaktif'}</p></details></section>
-    <section class="panel pad"><h2>${a.rules?'Aturan nilai':d.demo?'Prediksi demo sintetis':'Prediksi model impor'}</h2>
+    <section class="panel pad"><h2>${a.rules?(d.name==='Pohon keputusan topik' ? 'Pohon keputusan topik' : 'Aturan nilai'):d.demo?'Prediksi demo sintetis':'Prediksi model impor'}</h2>
     ${d.error?`<p class="danger">${esc(d.error)} Prediksi tidak tersedia. Periksa model dan ulangi evaluasi.</p>${btn('model','Periksa model','Settings')}`:
-    `<h3>${esc(d.label?.title)}</h3>${a.rules?'<p>Model AI tidak aktif.</p>':`<p>${esc(d.name)} · Label <b>${esc(d.label?.value)}</b></p>
+    `<h3>${esc(d.label?.title)}</h3>${a.rules?'':`<p>${esc(d.name)} · Label <b>${esc(d.label?.value)}</b></p>
     <small>${d.demo?'Data sintetis untuk pengujian. Model Tugas 4 belum digunakan.':'Prediksi adalah estimasi berdasarkan masukan saat ini.'}</small>`}
     <p class="lines">${esc(d.details)}</p>`}</section></div>
     <section class="panel pad"><h2>Tugas pilihan rekomendasi</h2>

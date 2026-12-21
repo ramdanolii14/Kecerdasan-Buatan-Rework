@@ -52,7 +52,19 @@ Di **Pengaturan → Model**, pengajar memilih salah satu dari tiga sumber rekome
 | Demo sintetis dari Raisa | Menjalankan pohon keputusan contoh dari data sintetis. | Memeriksa alur model, fitur, label, dan paket tugas. Bukan prediksi kemampuan murid. |
 | Model impor | Membaca model JSON lokal berformat `raisa-1`. | Aktifkan setelah model asli dan pipeline praprosesnya tersedia. Tidak ada fallback diam-diam ke demo bila model gagal. |
 
-Pada mode aturan untuk asesmen awal: jika tiga pertanyaan prasyarat belum semuanya benar, murid diarahkan ke penguatan konsep. Jika ketiganya benar, pertanyaan Apache keempat membedakan praktik Apache dari tantangan multi-domain. Pengajar dapat mengubah paket tujuan untuk hasil penguatan, praktik, dan tantangan.
+### Pohon keputusan topik (Decision Tree)
+
+Pada mode aturan, asesmen awal memakai pohon keputusan berbasis aturan di `src/topic-tree.ts`. Pohon memeriksa jawaban berdasarkan ID soal sehingga pengacakan urutan tidak mengubah hasil. Halaman hasil menunjukkan jalur yang dilalui dan topik pertama yang perlu ditinjau.
+
+| Kondisi pertama yang terpenuhi | Fokus belajar | Modul bawaan |
+| --- | --- | --- |
+| d1 belum benar penuh | Instalasi paket Debian | Penguatan konsep |
+| d2 belum benar penuh | Penyuntingan konfigurasi | Penguatan konsep |
+| d3 belum benar penuh | Pengujian dari klien | Penguatan konsep |
+| d4 belum benar penuh | Layanan Apache | Praktik Apache |
+| Semua benar penuh | VirtualHost dan subdomain | Tantangan multi-domain |
+
+Pengajar dapat mengganti modul tujuan tiap jalur. Pertahankan makna soal d1 sampai d4 saat menyunting asesmen. Jika salah satu ID tidak tersedia, aplikasi memakai batas nilai seperti pada evaluasi lain. Mode demo dan model impor tetap menggunakan prediksi masing-masing.
 
 Untuk asesmen modul lainnya, masukan model mencakup nilai kuis, jumlah benar, total soal, jumlah tidak benar penuh, jumlah evaluasi sebelumnya, dan rata-rata nilai sebelumnya dalam kelas yang sama. Mode aturan memakai dua batas rekomendasi: di bawah batas pertama untuk penguatan, antara batas untuk latihan, dan mulai batas kedua untuk lanjutan. Nilai bawaan batas rekomendasi adalah 60 dan 80.
 
