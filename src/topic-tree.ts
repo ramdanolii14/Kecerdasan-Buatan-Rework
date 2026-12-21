@@ -14,9 +14,9 @@ const tree:Node = {
 }
 
 const titles = {
-  remedial:'Perkuat konsep dasar',
-  practice:'Siap untuk praktik',
-  advanced:'Siap untuk tantangan lanjutan'
+  remedial:'Belum siap · penguatan konsep',
+  practice:'Siap · tugas praktik Apache',
+  advanced:'Menguasai · tantangan multi-domain'
 }
 
 export function topicDecision(result:ReturnType<typeof grade>):Decision|null {
