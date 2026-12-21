@@ -1,4 +1,4 @@
-# Raisa — Ruang Belajar Adaptif
+# Raisa Ruang Belajar Adaptif
 
 Raisa adalah aplikasi belajar lintas perangkat untuk **Web Server**. Murid menjawab asesmen, aplikasi menghitung hasilnya, lalu mode rekomendasi memilih materi atau paket tugas yang sesuai. Pengajar dapat mengubah materi, bank soal, rumus nilai, sumber prediksi, dan tujuan setiap rekomendasi.
 
