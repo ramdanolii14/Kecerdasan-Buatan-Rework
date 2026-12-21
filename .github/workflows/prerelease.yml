@@ -1,5 +1,8 @@
 name: Prarilis Raisa 1.0.1
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/prerelease.yml']
   workflow_run:
     workflows: ['Paket native']
     types: [completed]
@@ -10,7 +13,7 @@ permissions:
 concurrency: raisa-prerelease-1-0-1
 jobs:
   publish:
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.repository.full_name == 'ramdanolii14/Kecerdasan-Buatan-Rework'
+    if: (github.event_name == 'push' && github.event.before == '5d891410d83d1227ce62014e62492f206220ab94') || github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.repository.full_name == 'ramdanolii14/Kecerdasan-Buatan-Rework'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
@@ -19,14 +22,16 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
           persist-credentials: false
       - name: Ambil pemasang dari build native yang berhasil
         env:
           GH_TOKEN: ${{ github.token }}
-          SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}
+          SOURCE_RUN_ID: ${{ github.event.workflow_run.id || 50746605246 }}
+          BUILD_SHA: ${{ github.event.workflow_run.head_sha || '6949af4e0f44f9f8ee032a7bf0f918a78075ca91' }}
         run: |
           set -euo pipefail
+          git diff --exit-code "$BUILD_SHA" HEAD -- . ':(exclude).github/workflows/prerelease.yml'
           mkdir -p rilis
           : > rilis/SHA256SUMS.txt
           for platform in windows linux android; do
@@ -78,7 +83,7 @@ jobs:
       - name: Terbitkan pemasang dan checksum prarilis
         env:
           GH_TOKEN: ${{ github.token }}
-          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+          SOURCE_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           if ! gh release view v1.0.1 >/dev/null 2>&1; then
