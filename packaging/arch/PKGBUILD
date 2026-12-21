@@ -1,7 +1,7 @@
 pkgname=raisa
-pkgver=1.0.0
-pkgrel=2
-pkgdesc='Ruang Belajar Adaptif untuk Basis Data'
+pkgver=1.0.1
+pkgrel=1
+pkgdesc='Ruang Belajar Adaptif untuk Web Server'
 arch=('x86_64')
 url='https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework'
 license=('custom')

@@ -1,4 +1,4 @@
-name: Prarilis Raisa 1.0.0
+name: Prarilis Raisa 1.0.1
 on:
   workflow_run:
     workflows: ['Paket native']
@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
   actions: read
-concurrency: raisa-prerelease-1-0-0
+concurrency: raisa-prerelease-1-0-1
 jobs:
   publish:
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.repository.full_name == 'ramdanolii14/Kecerdasan-Buatan-Rework'
@@ -19,6 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.workflow_run.head_sha }}
           persist-credentials: false
       - name: Ambil pemasang dari build native yang berhasil
         env:
@@ -28,7 +29,7 @@ jobs:
           set -euo pipefail
           mkdir -p rilis
           : > rilis/SHA256SUMS.txt
-          for platform in windows linux android; do
+          for platform in windows linux android. do
             gh run download "$SOURCE_RUN_ID" --name "Raisa-$platform" --dir "$RUNNER_TEMP/$platform"
             cp "$RUNNER_TEMP/$platform"/Raisa-* rilis/
             cat "$RUNNER_TEMP/$platform/SHA256SUMS.txt" >> rilis/SHA256SUMS.txt
@@ -80,24 +81,21 @@ jobs:
           SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
-          if ! gh release view v1.0.0 >/dev/null 2>&1; then
-            gh release create v1.0.0 --prerelease --target "$SOURCE_SHA" \
-              --title "Raisa 1.0.0 • Web Server" --notes-file docs/prarilis-1.0.0.md \
+          if ! gh release view v1.0.1 >/dev/null 2>&1. then
+            gh release create v1.0.1 --prerelease --target "$SOURCE_SHA" \
+              --title "Raisa 1.0.1 | Web Server" --notes-file docs/prarilis-1.0.1.md \
               rilis/Raisa-archlinux-x86_64.pkg.tar.zst rilis/Raisa-linux-amd64.deb rilis/Raisa-windows-x64.exe rilis/Raisa-android.apk rilis/SHA256SUMS.txt
-          else
-            gh release edit v1.0.0 --title "Raisa 1.0.0 • Web Server" --notes-file docs/prarilis-1.0.0.md
-            gh release upload v1.0.0 rilis/Raisa-archlinux-x86_64.pkg.tar.zst rilis/Raisa-linux-amd64.deb rilis/Raisa-windows-x64.exe rilis/Raisa-android.apk rilis/SHA256SUMS.txt --clobber
           fi
-          gh release view v1.0.0 --json url,isDraft,isPrerelease,assets \
+          gh release view v1.0.1 --json url,isDraft,isPrerelease,assets \
             --jq '{url,isDraft,isPrerelease,assets:[.assets[]|{name,size,url}]}'
-          gh release view v1.0.0 --json isDraft,isPrerelease | jq -e '.isPrerelease and (.isDraft | not)'
+          gh release view v1.0.1 --json isDraft,isPrerelease | jq -e '.isPrerelease and (.isDraft | not)'
       - name: Uji unduhan publik tanpa login
         run: |
           set -euo pipefail
           mkdir verify
           cd verify
-          for file in Raisa-archlinux-x86_64.pkg.tar.zst Raisa-linux-amd64.deb Raisa-windows-x64.exe Raisa-android.apk SHA256SUMS.txt; do
+          for file in Raisa-archlinux-x86_64.pkg.tar.zst Raisa-linux-amd64.deb Raisa-windows-x64.exe Raisa-android.apk SHA256SUMS.txt. do
             curl --silent --show-error --location --fail --retry 5 --retry-all-errors -o "$file" \
-              "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.0.0/$file"
+              "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.0.1/$file"
           done
           sha256sum --strict -c SHA256SUMS.txt

@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Raisa",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "identifier": "id.raisa.belajar",
   "build": {
     "beforeBuildCommand": "npm run build",
@@ -14,13 +14,13 @@
       { "label": "main", "title": "Raisa | Ruang Belajar Adaptif", "width": 1280, "height": 800, "minWidth": 320, "minHeight": 480 }
     ],
     "security": {
-      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'; form-action 'none'"
+      "csp": "default-src 'self'. script-src 'self'. style-src 'self' 'unsafe-inline'. img-src 'self' data:. connect-src ipc: http://ipc.localhost. object-src 'none'. base-uri 'none'. form-action 'none'"
     }
   },
   "bundle": {
     "active": true,
     "category": "Education",
-    "shortDescription": "Ruang Belajar Adaptif untuk Basis Data",
+    "shortDescription": "Ruang Belajar Adaptif untuk Web Server",
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico", "icons/icon.png"],
     "windows": { "nsis": { "installMode": "currentUser" } }
   }

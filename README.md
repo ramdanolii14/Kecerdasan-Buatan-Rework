@@ -8,16 +8,16 @@ Aplikasi dibuat dengan TypeScript dan Tauri 2/Rust untuk Linux, Windows, dan And
 
 ## Unduh dan pasang
 
-Semua paket adalah prarilis. Buka [halaman rilis v1.0.0](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/tag/v1.0.0) untuk berkas terbaru dan `SHA256SUMS.txt`.
+Semua paket adalah prarilis. Buka [halaman rilis v1.0.1](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/tag/v1.0.1) untuk berkas terbaru dan `SHA256SUMS.txt`.
 
 | Perangkat | Pemasang | Cara memasang |
 | --- | --- | --- |
-| Arch Linux x86_64 | [Raisa-archlinux-x86_64.pkg.tar.zst](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/Raisa-archlinux-x86_64.pkg.tar.zst) | Jalankan `sudo pacman -U ./Raisa-archlinux-x86_64.pkg.tar.zst`. Pacman memasang dependensi resmi. |
-| Debian/Ubuntu x64 | [Raisa-linux-amd64.deb](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/Raisa-linux-amd64.deb) | Jalankan `sudo apt install ./Raisa-linux-amd64.deb`, lalu buka Raisa. Memerlukan GTK 3 dan WebKitGTK 4.1. |
-| Windows 10/11 x64 | [Raisa-windows-x64.exe](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/Raisa-windows-x64.exe) | Buka EXE dan ikuti petunjuk. Pemasang belum memiliki sertifikat penerbit komersial. |
-| Android ARM64, ARMv7, x86-64 | [Raisa-android.apk](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/Raisa-android.apk) | Buka APK dari pengelola berkas dan gunakan Android System WebView yang mutakhir. |
+| Arch Linux x86_64 | [Raisa-archlinux-x86_64.pkg.tar.zst](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.1/Raisa-archlinux-x86_64.pkg.tar.zst) | Jalankan `sudo pacman -U ./Raisa-archlinux-x86_64.pkg.tar.zst`. Pacman memasang dependensi resmi. |
+| Debian/Ubuntu x64 | [Raisa-linux-amd64.deb](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.1/Raisa-linux-amd64.deb) | Jalankan `sudo apt install ./Raisa-linux-amd64.deb`, lalu buka Raisa. Memerlukan GTK 3 dan WebKitGTK 4.1. |
+| Windows 10/11 x64 | [Raisa-windows-x64.exe](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.1/Raisa-windows-x64.exe) | Buka EXE dan ikuti petunjuk. Pemasang belum memiliki sertifikat penerbit komersial. |
+| Android ARM64, ARMv7, x86-64 | [Raisa-android.apk](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.1/Raisa-android.apk) | Buka APK dari pengelola berkas dan gunakan Android System WebView yang mutakhir. |
 
-Unduh [SHA256SUMS.txt](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.0/SHA256SUMS.txt) untuk memeriksa integritas pemasang. APK saat ini ditandatangani dengan kunci uji sementara; kunci dapat berbeda pada build berikutnya. Ekspor cadangan sebelum mengganti APK. Untuk distribusi produksi, pengembang perlu memakai kunci rilis tetap yang disimpan di luar repositori.
+Unduh [SHA256SUMS.txt](https://github.com/ramdanolii14/Kecerdasan-Buatan-Rework/releases/download/v1.0.1/SHA256SUMS.txt) untuk memeriksa integritas pemasang. APK saat ini ditandatangani dengan kunci uji sementara; kunci dapat berbeda pada build berikutnya. Ekspor cadangan sebelum mengganti APK. Untuk distribusi produksi, pengembang perlu memakai kunci rilis tetap yang disimpan di luar repositori.
 
 ## Alur belajar murid
 
