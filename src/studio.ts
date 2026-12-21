@@ -47,7 +47,7 @@ function scoring(p:Policy) {
     ${number('penalty','Penalti salah (%)',p.penalty)}${number('decimals','Angka desimal',p.decimals,0,2,'1')}${number('pass','Nilai minimum tuntas',p.pass)}</div>
     ${toggle('partial','Nilai parsial untuk pilihan jamak',p.partial)}
     <small>Proporsi poin = (pilihan benar dikurangi pilihan keliru) ÷ jumlah kunci. Jika hasil nol atau negatif, penalti salah berlaku.</small>
-    <h2>Aturan rekomendasi tanpa AI</h2><p>Di bawah batas pertama, siswa diarahkan ke penguatan. Mulai batas kedua, siswa diarahkan ke materi lanjutan. Nilai di antaranya mendapat latihan.</p>
+    <h2>Aturan rekomendasi tanpa AI</h2><p>Asesmen awal Web Server memakai pohon keputusan berdasarkan jawaban tiap prasyarat. Batas nilai berikut berlaku untuk evaluasi lainnya.</p><p>Di bawah batas pertama, siswa diarahkan ke penguatan. Mulai batas kedua, siswa diarahkan ke materi lanjutan. Nilai di antaranya mendapat latihan.</p>
     <div class="columns">${number('low','Mulai latihan',p.low)}${number('high','Mulai lanjutan',p.high)}</div>
     <h2>Penyajian kuis</h2>${number('limit','Maksimal soal per sesi (0 untuk semua)',p.limit,0,200,'1')}
     ${toggle('shuffle','Acak urutan soal',p.shuffle)}${toggle('mixOptions','Acak pilihan jawaban',p.mixOptions)}${toggle('review','Tampilkan kunci dan pembahasan setelah kuis',p.review)}
